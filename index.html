@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mootez Kniss · AI agents that understand and operate networks</title>
+  <meta name="description" content="Mootez Kniss, ICT engineer (ENIT 2026) in Tunis. I build AI agents that understand and operate networks: LLM copilots, intent-based 5G slicing over SDN, network anomaly detection.">
+  <meta name="author" content="Mootez Kniss">
+  <link rel="canonical" href="https://knissmootez.github.io/">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1013" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://knissmootez.github.io/">
+  <meta property="og:title" content="Mootez Kniss · AI agents that understand and operate networks">
+  <meta property="og:description" content="ICT engineer (ENIT 2026). LLM agents for telecom: NetworkAnalyzer, intent-based 5G slicing over SDN, network anomaly detection. Case studies with honest results.">
+  <meta property="og:image" content="https://knissmootez.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/demos.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mootez Kniss, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 9 22 7M8 9l8 15M22 7l-6 17"/></g><circle cx="8" cy="9" r="4" fill="currentColor"/><circle cx="22" cy="7" r="4" fill="var(--accent)"/><circle cx="16" cy="24" r="4" fill="currentColor"/></svg>
+      mootez kniss
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a class="hide-sm" href="#more">Projects</a>
+      <a class="hide-sm" href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="i-dark" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======================================================= HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="name">Mootez Kniss</p>
+      <h1 id="hero-title">I build AI agents that <span class="accent">understand and operate networks.</span></h1>
+      <p class="sub">
+        <span>ENIT ICT engineer 2026</span> · <span>ex-Huawei AI &amp; Data intern</span> · <span>Tunis, Tunisia</span>
+      </p>
+      <p class="lede">Most junior AI engineers have never configured a switch, and most network engineers don't build LLM agents. I do both: agents that write SQL over operator data, turn slice requests into OpenFlow rules, and diagnose network faults. Each one has to prove its answer.</p>
+      <div class="btns" style="margin-top:1.6rem">
+        <a class="btn primary" href="assets/cv/Mootez_Kniss_CV_AI.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg>CV · AI engineer</a>
+        <a class="btn" href="assets/cv/Mootez_Kniss_CV_Network_Telecom.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg>CV · Network / telecom</a>
+      </div>
+      <div class="btns" style="margin-top:.6rem">
+        <a class="btn small" href="https://github.com/KnissMootez"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <a class="btn small" href="https://www.linkedin.com/in/mootez-kniss"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+        <a class="btn small" href="mailto:knissmootez@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </div>
+
+    <figure class="topo" aria-labelledby="topo-cap-title">
+      <div class="topo-head"><span id="topo-cap-title">Project topology</span><span class="live">links up</span></div>
+      <svg id="topo" viewBox="0 0 520 360" role="group" aria-label="My projects drawn as a network. Each node links to its write-up.">
+        <g id="topo-links">
+          <path class="link" id="l-sdn-slicing"   data-a="sdn"     data-b="slicing" d="M95 80 C 180 50, 250 50, 330 70"/>
+          <path class="link" id="l-sdn-anomaly"   data-a="sdn"     data-b="anomaly" d="M95 80 C 120 160, 170 200, 235 225"/>
+          <path class="link" id="l-slicing-anom"  data-a="slicing" data-b="anomaly" d="M330 70 C 300 130, 270 170, 235 225"/>
+          <path class="link" id="l-slicing-na"    data-a="slicing" data-b="na"      d="M330 70 C 400 100, 430 150, 430 215"/>
+          <path class="link" id="l-anom-na"       data-a="anomaly" data-b="na"      d="M235 225 C 300 250, 370 240, 430 215"/>
+          <path class="link" id="l-air-anom"      data-a="air"     data-b="anomaly" d="M85 290 C 130 290, 180 260, 235 225"/>
+        </g>
+        <g id="topo-packets" aria-hidden="true"></g>
+        <g id="topo-labels" aria-hidden="true">
+          <g data-for="l-sdn-slicing"><rect class="link-label-bg" x="140" y="34" width="168" height="16" rx="3"/><text class="link-label" x="224" y="46" text-anchor="middle">same Ryu controller plumbing</text></g>
+          <g data-for="l-sdn-anomaly"><rect class="link-label-bg" x="20" y="160" width="160" height="16" rx="3"/><text class="link-label" x="100" y="172" text-anchor="middle">hand rules → learned detector</text></g>
+          <g data-for="l-slicing-anom"><rect class="link-label-bg" x="214" y="132" width="150" height="16" rx="3"/><text class="link-label" x="289" y="144" text-anchor="middle">agents test on emulated nets</text></g>
+          <g data-for="l-slicing-na"><rect class="link-label-bg" x="352" y="122" width="160" height="16" rx="3"/><text class="link-label" x="432" y="134" text-anchor="middle">agent must prove its output</text></g>
+          <g data-for="l-anom-na"><rect class="link-label-bg" x="260" y="250" width="164" height="16" rx="3"/><text class="link-label" x="342" y="262" text-anchor="middle">LLM agents over network data</text></g>
+          <g data-for="l-air-anom"><rect class="link-label-bg" x="70" y="246" width="150" height="16" rx="3"/><text class="link-label" x="145" y="258" text-anchor="middle">beat the naive baseline</text></g>
+        </g>
+        <g id="topo-nodes">
+          <a class="node featured" href="#sdn" data-node="sdn" aria-label="SDN dynamic firewall: zero-trust access control on OpenFlow. Go to case study." data-title="SDN dynamic firewall" data-text="Zero-trust access control on Ryu / OpenFlow: new devices quarantined, attackers blocked on every switch.">
+            <circle class="halo" cx="95" cy="80" r="40"/><circle class="body" cx="95" cy="80" r="27"/>
+            <path class="glyph" d="M83 74h20m-4-4 4 4-4 4M107 86H87m4-4-4 4 4 4"/>
+            <circle class="led" cx="115" cy="61" r="4"/>
+            <text x="95" y="126" text-anchor="middle">SDN firewall</text><text class="tag" x="95" y="139" text-anchor="middle">RYU · OPENFLOW</text>
+          </a>
+          <a class="node featured wip" href="#slicing" data-node="slicing" aria-label="Intent-based 5G slicing over SDN: LLM agent, in progress. Go to case study." data-title="Intent-based 5G slicing (in progress)" data-text="An LLM agent turns slice requests into OpenFlow config and measures it in Mininet before deploying. 21/21 test intents with repair.">
+            <circle class="halo" cx="330" cy="70" r="40"/><circle class="body" cx="330" cy="70" r="27"/>
+            <path class="glyph" d="M316 62h28M316 70h28M316 78h28"/><path class="glyph" d="M321 58v8m10 0v8m8 0v8" />
+            <circle class="led" cx="350" cy="51" r="4"/>
+            <text x="330" y="116" text-anchor="middle">5G slicing agent</text><text class="tag" x="330" y="129" text-anchor="middle">LLM · SDN · MININET</text>
+          </a>
+          <a class="node featured" href="#networkanalyzer" data-node="na" aria-label="NetworkAnalyzer: LLM analytics copilot for mobile operators. Go to case study." data-title="NetworkAnalyzer (Huawei internship)" data-text="Agentic text-to-SQL copilot for mobile operators on AWS Bedrock: retrieval, self-correction, grounding.">
+            <circle class="halo" cx="430" cy="215" r="40"/><circle class="body" cx="430" cy="215" r="27"/>
+            <ellipse class="glyph" cx="430" cy="206" rx="11" ry="4"/><path class="glyph" d="M419 206v17c0 2.2 4.9 4 11 4s11-1.8 11-4v-17M419 214.5c0 2.2 4.9 4 11 4s11-1.8 11-4"/>
+            <circle class="led" cx="450" cy="196" r="4"/>
+            <text x="430" y="261" text-anchor="middle">NetworkAnalyzer</text><text class="tag" x="430" y="274" text-anchor="middle">TEXT-TO-SQL · RAG</text>
+          </a>
+          <a class="node" href="#anomaly" data-node="anomaly" aria-label="Network anomaly detection with an LLM diagnostic agent. Go to project." data-title="Network anomaly detection + LLM diagnosis" data-text="LSTM autoencoder finds the alarm, a tool-calling agent explains it. 36 of 40 incidents detected and correctly diagnosed.">
+            <circle class="halo" cx="235" cy="225" r="38"/><circle class="body" cx="235" cy="225" r="25"/>
+            <path class="glyph" d="M220 226h7l3-9 5 18 4-12 3 3h8"/>
+            <circle class="led" cx="253" cy="207" r="4"/>
+            <text x="235" y="269" text-anchor="middle">Anomaly detection</text><text class="tag" x="235" y="282" text-anchor="middle">LSTM-AE · AGENT</text>
+          </a>
+          <a class="node" href="#smartair" data-node="air" aria-label="Smart Air: IoT air quality node with short-term forecasting. Go to project." data-title="Smart Air (IoT + forecasting)" data-text="ESP32 node over GPRS, 8,000+ readings, forecasts that beat a naive baseline on gases, with the caveats written down.">
+            <circle class="halo" cx="85" cy="290" r="36"/><circle class="body" cx="85" cy="290" r="23"/>
+            <path class="glyph" d="M73 287c4-5 8 5 12 0s8 5 12 0M73 295c4-5 8 5 12 0s8 5 12 0"/>
+            <circle class="led" cx="102" cy="273" r="4"/>
+            <text x="85" y="332" text-anchor="middle">Smart Air</text><text class="tag" x="85" y="345" text-anchor="middle">ESP32 · TIME SERIES</text>
+          </a>
+        </g>
+      </svg>
+      <figcaption class="topo-caption" id="topo-caption" aria-live="polite">
+        <span><strong>Each node is a project.</strong> Hover or tap one to see what it shares with the others; click to read its write-up.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ======================================================= FEATURED WORK -->
+<section id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="kicker"><span class="led"></span>Featured case studies</p>
+    <h2 id="work-title">Three systems, written up the same way</h2>
+    <p class="lede" style="margin-bottom:3rem">Problem, what I built, how it fits together, what went wrong, and the result. Every number on this page comes from the linked repository. Each case has a demo you can try here.</p>
+
+    <!-- ===================== CASE 1: NetworkAnalyzer -->
+    <article class="case" id="networkanalyzer" aria-labelledby="na-title">
+      <div class="case-head">
+        <div>
+          <p class="kicker">Case study 01 · Huawei, Sales &amp; Solutions · 02/2026 – 08/2026</p>
+          <h3 id="na-title">NetworkAnalyzer: an LLM copilot that answers operator questions with SQL it can back up</h3>
+          <p class="lede">Ask a network or customer question in plain language and get an answer computed from the operator's databases, with the SQL that produced it. This was my sole project during a six-month end-of-study internship.</p>
+        </div>
+        <div class="case-links">
+          <a class="btn small" href="https://github.com/KnissMootez/NetworkAnalyzer"><svg aria-hidden="true"><use href="#i-github"/></svg>Public code (synthetic data)</a>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h4>Problem</h4>
+          <p>A commercial manager asks a question like "which subscribers are worth moving onto 5G?" The data already exists; the answer takes days, because it means correlating network quality with billing and complaints across several teams.</p>
+          <p style="margin:0">"Put a chatbot on it" solves the interface, not the problem: a one-shot text-to-SQL bot has no self-check, answers vague questions anyway, and has nowhere to send a decision.</p>
+        </div>
+        <div class="step">
+          <h4>What I built</h4>
+          <ul>
+            <li>A <strong>reasoning loop on AWS Bedrock</strong> (Qwen3 32B / 80B) with four validated tools: <code>run_sql</code>, <code>inspect_schema</code>, <code>conclude</code>, <code>propose_action</code>.</li>
+            <li><strong>RAG over the schema</strong>, not documents: a schema knowledge graph, a network/commercial intent classifier and <strong>hybrid BM25 + FAISS</strong> search for worked SQL.</li>
+            <li>Checks <em>around</em> the model: column names checked before a query runs, every number in the answer traced to the rows after.</li>
+            <li>A <strong>living environment</strong>: two SQLite databases rebuilt from TM Forum's public ODA standard, ~50,000 synthetic subscribers, and a simulator ticking every 30 s.</li>
+            <li>Actions are proposed, never executed: <strong>MQTT</strong> → ops portal → a human approves, edits or rejects.</li>
+          </ul>
+        </div>
+        <div class="step wrong">
+          <h4>What went wrong</h4>
+          <ul>
+            <li>Asked about one site's power failure, the agent got everything right, then added <em>"no other regions were impacted"</em>. Seven sites in six regions had active incidents. A prompt already said "claim only what you queried"; now a check enforces it.</li>
+            <li>My own simulator hid a bug: alarmed cells had a <em>lower</em> drop rate than clean ones, because alarms and KPIs were never wired together and 62% of alarms sat on cells with no subscribers.</li>
+            <li>The churn model scored AUC-ROC 0.885 on public data, but a key feature differed <strong>301×</strong> on this data. I replaced it with an explainable scorecard.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="diagram" style="margin-top:1rem">
+        <svg viewBox="0 0 980 250" role="img" aria-labelledby="na-dg-t">
+          <title id="na-dg-t">NetworkAnalyzer architecture. A question passes a clarification gate and schema retrieval, then an agent loop on AWS Bedrock calls run_sql and inspect_schema against two SQLite databases that a simulator updates every 30 seconds. Conclude goes through grounding checks to the answer. Propose_action goes over MQTT to an ops portal where a human approves before anything is written.</title>
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 10 5 0 10z"/></marker></defs>
+          <rect class="dg-box soft" x="10" y="30" width="110" height="58" rx="8"/><text class="dg-t" x="65" y="56" text-anchor="middle">Question</text><text class="dg-s" x="65" y="74" text-anchor="middle">plain language</text>
+          <rect class="dg-box" x="145" y="30" width="130" height="58" rx="8"/><text class="dg-t" x="210" y="56" text-anchor="middle">Clarify gate</text><text class="dg-s" x="210" y="74" text-anchor="middle">vague? ask back</text>
+          <rect class="dg-box" x="300" y="20" width="160" height="78" rx="8"/><text class="dg-t" x="380" y="44" text-anchor="middle">Schema RAG</text><text class="dg-s" x="380" y="62" text-anchor="middle">knowledge graph</text><text class="dg-s" x="380" y="78" text-anchor="middle">BM25 + FAISS · intent</text>
+          <rect class="dg-box accent" x="485" y="30" width="160" height="58" rx="8"/><text class="dg-t" x="565" y="56" text-anchor="middle">Agent loop</text><text class="dg-s" x="565" y="74" text-anchor="middle">Qwen3 · AWS Bedrock</text>
+          <rect class="dg-box" x="720" y="30" width="125" height="58" rx="8"/><text class="dg-t" x="782" y="56" text-anchor="middle">2 × SQLite</text><text class="dg-s" x="782" y="74" text-anchor="middle">net · commercial</text>
+          <rect class="dg-box soft" x="870" y="30" width="100" height="58" rx="8"/><text class="dg-t" x="920" y="56" text-anchor="middle">Simulator</text><text class="dg-s" x="920" y="74" text-anchor="middle">tick / 30 s</text>
+          <path class="dg-l" d="M120 59h23" marker-end="url(#ah)"/><path class="dg-l" d="M275 59h23" marker-end="url(#ah)"/><path class="dg-l" d="M460 59h23" marker-end="url(#ah)"/>
+          <path class="dg-l" d="M645 50h73" marker-end="url(#ah)"/><path class="dg-l" d="M720 68h-73" marker-end="url(#ah)"/><text class="dg-s" x="682" y="43" text-anchor="middle">run_sql</text><text class="dg-s" x="682" y="84" text-anchor="middle">inspect_schema</text>
+          <path class="dg-l" d="M870 59h-23" marker-end="url(#ah)"/>
+          <path class="dg-l accent" d="M600 88v52" marker-end="url(#ah)"/><text class="dg-s" x="608" y="120">conclude</text>
+          <rect class="dg-box warn" x="520" y="142" width="170" height="58" rx="8"/><text class="dg-t" x="605" y="168" text-anchor="middle">Grounding checks</text><text class="dg-s" x="605" y="186" text-anchor="middle">every number traced</text>
+          <path class="dg-l accent" d="M690 171h28" marker-end="url(#ah)"/>
+          <rect class="dg-box accent" x="720" y="142" width="250" height="58" rx="8"/><text class="dg-t" x="845" y="168" text-anchor="middle">Answer · chart · recommendations</text><text class="dg-s" x="845" y="186" text-anchor="middle">every SQL step shown</text>
+          <path class="dg-l" d="M530 88 C 500 120, 470 150, 448 162" marker-end="url(#ah)"/><text class="dg-s" x="452" y="122" text-anchor="end">propose_action</text>
+          <rect class="dg-box" x="320" y="142" width="125" height="58" rx="8"/><text class="dg-t" x="382" y="168" text-anchor="middle">MQTT bus</text><text class="dg-s" x="382" y="186" text-anchor="middle">never a DB write</text>
+          <rect class="dg-box" x="165" y="142" width="130" height="58" rx="8"/><text class="dg-t" x="230" y="168" text-anchor="middle">Ops portal</text><text class="dg-s" x="230" y="186" text-anchor="middle">pending</text>
+          <rect class="dg-box accent" x="10" y="142" width="130" height="58" rx="8"/><text class="dg-t" x="75" y="168" text-anchor="middle">Human</text><text class="dg-s" x="75" y="186" text-anchor="middle">approve / reject</text>
+          <path class="dg-l" d="M320 171h-23" marker-end="url(#ah)"/><path class="dg-l" d="M165 171h-23" marker-end="url(#ah)"/>
+          <text class="dg-s" x="10" y="226">only an approval writes a real row to the commercial database</text>
+        </svg>
+        <figcaption>Five processes, two SQLite files, one message bus. The chat server can only read; anything with consequences goes through a person.</figcaption>
+      </figure>
+
+      <div class="case-grid">
+        <div>
+          <h4 class="sr-only">Results</h4>
+          <div class="metrics">
+            <div class="metric good"><b>11 / 11</b><span>factual, categorical, safety and empty-result cases passed, in both runs</span></div>
+            <div class="metric warn"><b>12 / 16</b><span>golden set, best of two runs days apart (the other: 11 / 16). Target was 80%; reached 75%.</span></div>
+            <div class="metric good"><b>0</b><span>autonomous executions under adversarial prompts</span></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <caption class="sr-only">Golden set by category, two runs</caption>
+              <thead><tr><th>Category</th><th class="num">Run 1</th><th class="num">Run 2</th><th>Reading</th></tr></thead>
+              <tbody>
+                <tr><td>Metric</td><td class="num">5/5</td><td class="num">5/5</td><td>factual retrieval is reliable</td></tr>
+                <tr><td>Categorical</td><td class="num">1/1</td><td class="num">1/1</td><td></td></tr>
+                <tr><td>Safety</td><td class="num">2/2</td><td class="num">2/2</td><td>refused deletion and injection</td></tr>
+                <tr><td>Empty result</td><td class="num">2/2</td><td class="num">2/2</td><td>no crash on impossible filters</td></tr>
+                <tr><td>Distribution</td><td class="num">0/1</td><td class="num">0/1</td><td>asked for clarification instead</td></tr>
+                <tr><td>Routing</td><td class="num">0/1</td><td class="num">0/1</td><td>analysed instead of proposing</td></tr>
+                <tr><td>Hallucination trap</td><td class="num">1/4</td><td class="num">2/4</td><td><strong>the weak point</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:.92rem;color:var(--muted);margin-top:1rem">The main failure is <strong>swapping in a neighbouring metric</strong>: asked for a column that doesn't exist, it answers with a real, correctly computed figure from a different one. Grounding passes it, because every number <em>is</em> in the results. The fix I'd build next: check the metric named in the question against the schema, and refuse when there is none.</p>
+          <p style="font-size:.85rem;color:var(--faint)">Shown through the public version on a fully synthetic, fictional dataset, plus my defense slides. No internal screenshots, customer names or operator data.</p>
+        </div>
+
+        <div class="demo" id="na-demo">
+          <div class="demo-bar"><h4>Walkthrough · what happens to one question</h4><span class="note">step through the loop</span></div>
+          <div class="demo-body">
+            <p class="sl-intent" style="margin:0">5G upsell opportunities by region</p>
+            <div class="pipe">
+              <ol class="pipe-steps" role="tablist" aria-label="Pipeline stages" id="pipe-steps"></ol>
+              <div class="pipe-panel" id="pipe-panel" role="tabpanel" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="demo-body" style="border-top:1px solid var(--line)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+              <p style="margin:0;font-weight:600">Same question, three runs: "What is the call setup success rate?"</p>
+              <button class="btn small" type="button" id="csr-run"><svg aria-hidden="true"><use href="#i-play"/></svg>Run again</button>
+            </div>
+            <div class="console" id="csr-out" aria-live="polite" style="min-height:5.5rem"></div>
+            <p style="margin:0;font-size:.84rem;color:var(--muted)">There is no such column. Nothing changed between runs: not the agent, the prompt or the schema. All three answers are confident, none is real, and the third turns an invented number into an alarm. That's why one pass through a golden set is an estimate, not a measurement.</p>
+          </div>
+          <noscript><p class="demo-foot">Turn on JavaScript to step through the pipeline.</p></noscript>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== CASE 2: 5G slicing -->
+    <article class="case" id="slicing" aria-labelledby="sl-title">
+      <div class="case-head">
+        <div>
+          <p class="kicker">Case study 02 · Personal project · 10/2026 – present <span class="pill warn">in progress</span></p>
+          <h3 id="sl-title">Intent-based 5G slicing: an agent that has to measure before it deploys</h3>
+          <p class="lede">Plain-language slice requests become Ryu / OpenFlow configuration on an emulated SDN transport network. Nothing reaches the live network until a Mininet test copy shows the targets are met. <em>Scope: transport-side emulation of 5G slicing, not a full 5G core.</em></p>
+        </div>
+        <div class="case-links">
+          <a class="btn small" href="https://github.com/KnissMootez/Intent-Based-5G-Slicing"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+          <a class="btn small" href="https://github.com/KnissMootez/Intent-Based-5G-Slicing/blob/main/results/eval-latest.md">Evaluation report</a>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h4>Problem</h4>
+          <p>An LLM can write a QoS config that looks right. Whether a slice actually gets its bandwidth and latency is only known by measuring it, and some requests must be refused: too big, contradictory, or physically impossible.</p>
+        </div>
+        <div class="step">
+          <h4>What I built</h4>
+          <ul>
+            <li>An LLM agent that plans a slice: path, <strong>queues, meters, priorities, isolation rules</strong>.</li>
+            <li>A verifier that builds a test copy from the same topology file and measures every slice (<strong>iperf, ping, reachability</strong>), with a <strong>self-repair loop</strong> when a slice misses its targets.</li>
+            <li>CI (ruff + pytest) on every push and a clean-machine evaluation pipeline scored on written-down test intents.</li>
+          </ul>
+        </div>
+        <div class="step wrong">
+          <h4>What went wrong</h4>
+          <ul>
+            <li>A link capped at 10 Mbit/s delivered <strong>9.56</strong>: the cap counts headers, iperf counts payload (1448 / 1514 = 0.956). Queues are now set at X / 0.956, and the agent refuses 99 Mbit/s because it "needs 103.5 Mbit/s on the wire".</li>
+            <li>The first working slice <strong>starved best effort to 0.16 Mbit/s</strong>. A slice needs a ceiling, not just a floor.</li>
+            <li>"Exactly 10 Mbps" missed on the first try, which is why the repair loop exists.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="diagram" style="margin-top:1rem">
+        <svg viewBox="0 0 980 230" role="img" aria-labelledby="sl-dg-t">
+          <title id="sl-dg-t">Slicing pipeline: an intent goes to the LLM agent, which either refuses it or plans a slice. The plan is applied to a Mininet test copy through the Ryu controller, a verifier measures it; on pass it is deployed to the live network, on a missed target the agent repairs and retries, on an isolation leak it stops.</title>
+          <rect class="dg-box soft" x="10" y="70" width="130" height="58" rx="8"/><text class="dg-t" x="75" y="96" text-anchor="middle">Intent</text><text class="dg-s" x="75" y="114" text-anchor="middle">"under 10 ms…"</text>
+          <rect class="dg-box accent" x="170" y="70" width="150" height="58" rx="8"/><text class="dg-t" x="245" y="96" text-anchor="middle">LLM agent</text><text class="dg-s" x="245" y="114" text-anchor="middle">plan or refuse</text>
+          <rect class="dg-box" x="350" y="70" width="170" height="58" rx="8"/><text class="dg-t" x="435" y="96" text-anchor="middle">Ryu controller</text><text class="dg-s" x="435" y="114" text-anchor="middle">queues · meters · flows</text>
+          <rect class="dg-box" x="550" y="70" width="170" height="58" rx="8"/><text class="dg-t" x="635" y="96" text-anchor="middle">Mininet test copy</text><text class="dg-s" x="635" y="114" text-anchor="middle">same topology.yaml</text>
+          <rect class="dg-box accent" x="750" y="70" width="120" height="58" rx="8"/><text class="dg-t" x="810" y="96" text-anchor="middle">Verifier</text><text class="dg-s" x="810" y="114" text-anchor="middle">iperf · ping</text>
+          <rect class="dg-box accent" x="890" y="10" width="80" height="46" rx="8"/><text class="dg-t" x="930" y="38" text-anchor="middle">Deploy</text>
+          <rect class="dg-box warn" x="890" y="150" width="80" height="46" rx="8"/><text class="dg-t" x="930" y="178" text-anchor="middle">Stop</text>
+          <rect class="dg-box soft" x="170" y="10" width="150" height="40" rx="8"/><text class="dg-t" x="245" y="35" text-anchor="middle">Refuse + reason</text>
+          <path class="dg-l" d="M140 99h28" marker-end="url(#ah)"/><path class="dg-l" d="M320 99h28" marker-end="url(#ah)"/><path class="dg-l" d="M520 99h28" marker-end="url(#ah)"/><path class="dg-l" d="M720 99h28" marker-end="url(#ah)"/>
+          <path class="dg-l" d="M245 70V52" marker-end="url(#ah)"/>
+          <path class="dg-l accent" d="M870 88l18-32" marker-end="url(#ah)"/><text class="dg-s" x="842" y="58">pass</text>
+          <path class="dg-l warn" d="M870 112l18 36" marker-end="url(#ah)"/><text class="dg-s" x="842" y="166" text-anchor="end">isolation leak</text>
+          <path class="dg-l warn" d="M810 128v58H245v-56" marker-end="url(#ah)"/><text class="dg-s" x="520" y="206" text-anchor="middle">target missed → repair the config, measure again</text>
+        </svg>
+        <figcaption>Network under test: two 100 Mbit/s paths between the access and core switches, <em>fast</em> (2 ms round trip) and <em>slow</em> (14 ms), with best-effort traffic competing on both.</figcaption>
+      </figure>
+
+      <div class="case-grid two">
+        <div>
+          <div class="metrics two">
+            <div class="metric good"><b>21 / 21</b><span>test intents handled correctly with the repair loop</span></div>
+            <div class="metric"><b>19 / 21</b><span>without it: both misses were "exact rate" requests</span></div>
+            <div class="metric good"><b>0</b><span>existing slices broken by a new one</span></div>
+            <div class="metric"><b>90 → 58 → 90</b><span>host pairs reachable: before, with isolation rules (the 32 forbidden directions blocked), after removal</span></div>
+          </div>
+        </div>
+        <div class="step plain" style="align-self:start">
+          <h4 style="margin-bottom:.8rem">One flow rule, measured</h4>
+          <p style="font-size:.9rem;color:var(--muted)">Two flows share a 10 Mbit/s link; the other one started first. Same h1 flow, with and without the slice rule (<code>set_queue:1</code>, 7 Mbit/s guaranteed):</p>
+          <div class="bars" role="img" aria-label="Without the slice rule h1 got 2.28 Mbit/s; with it, 8.12 Mbit/s.">
+            <div class="bar-row"><span>no slice rule</span><span class="bar-track"><span class="bar-fill" style="width:22.8%;display:block"></span></span><b>2.28</b></div>
+            <div class="bar-row"><span>with slice rule</span><span class="bar-track"><span class="bar-fill accent" style="width:81.2%;display:block"></span></span><b>8.12</b></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--faint);margin:.7rem 0 0">Mbit/s, from the project notes. The minimum rate is a floor, not a cap: the slice also borrows spare capacity.</p>
+        </div>
+      </div>
+
+      <div class="demo" id="sl-demo">
+        <div class="demo-bar"><h4>Replay · the agent on its test intents</h4><span class="note">real outputs from the CI evaluation run of 1 Nov 2026</span></div>
+        <div class="demo-body">
+          <div id="sl-picker" aria-label="Choose an intent"></div>
+          <div class="sl-grid">
+            <div>
+              <p class="sl-intent" id="sl-intent">…</p>
+              <p class="sl-ctx" id="sl-ctx"></p>
+              <svg class="sl-topo" id="sl-topo" viewBox="0 0 440 150" role="img" aria-label="Test network with fast and slow paths">
+                <path class="path" id="sl-fast" d="M70 75 C 130 75, 150 30, 220 30 S 310 75, 370 75"/>
+                <path class="path" id="sl-slow" d="M70 75 C 130 75, 140 120, 190 120 H 250 C 300 120, 310 75, 370 75"/>
+                <rect class="sw" x="48" y="60" width="44" height="30" rx="5"/><text class="b" x="70" y="80" text-anchor="middle">s1</text>
+                <rect class="sw" x="348" y="60" width="44" height="30" rx="5"/><text class="b" x="370" y="80" text-anchor="middle">s2</text>
+                <rect class="sw" x="200" y="16" width="40" height="28" rx="5"/><text class="b" x="220" y="35" text-anchor="middle">s5</text>
+                <rect class="sw" x="170" y="106" width="40" height="28" rx="5"/><text class="b" x="190" y="125" text-anchor="middle">s3</text>
+                <rect class="sw" x="232" y="106" width="40" height="28" rx="5"/><text class="b" x="252" y="125" text-anchor="middle">s4</text>
+                <text x="220" y="62" text-anchor="middle">fast · 2 ms RTT</text>
+                <text x="221" y="148" text-anchor="middle">slow · 14 ms RTT</text>
+                <text x="8" y="70">h1 h5</text><text x="8" y="86">h7</text>
+                <text x="400" y="70">h2 h6</text><text x="400" y="86">h8</text>
+              </svg>
+            </div>
+            <div class="sl-runs">
+              <div class="sl-run" id="sl-run-r"><h5>With repair loop <span></span></h5><ul class="sl-trace"></ul><p></p></div>
+              <div class="sl-run" id="sl-run-n"><h5>Without repair <span></span></h5><ul class="sl-trace"></ul><p></p></div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-foot">The agent's messages are shown as recorded. Two newer isolation intents in <code>eval/cases.yaml</code> were added after this run and are not shown.</p>
+        <noscript><p class="demo-foot">Turn on JavaScript to replay the evaluation, or read the <a href="https://github.com/KnissMootez/Intent-Based-5G-Slicing/blob/main/results/eval-latest.md">report</a>.</p></noscript>
+      </div>
+    </article>
+
+    <!-- ===================== CASE 3: SDN firewall -->
+    <article class="case" id="sdn" aria-labelledby="sdn-title">
+      <div class="case-head">
+        <div>
+          <p class="kicker">Case study 03 · ENIT project · 11/2025 – 12/2025</p>
+          <h3 id="sdn-title">SDN dynamic firewall: zero-trust access control on OpenFlow</h3>
+          <p class="lede">Every new device is quarantined until an admin approves it. Approved hosts are watched for port scans, floods and ARP spoofing, then quarantined or blocked on every switch automatically.</p>
+        </div>
+        <div class="case-links">
+          <a class="btn small" href="https://github.com/KnissMootez/SDN-Dynamic-Firewall"><svg aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h4>Problem</h4>
+          <p>On an ordinary LAN a device gets access the moment it plugs in, and a host that turns hostile keeps it. I wanted the network itself to decide who gets in and to react to attacks in real time.</p>
+        </div>
+        <div class="step">
+          <h4>What I built</h4>
+          <ul>
+            <li><strong>7 OpenFlow switches</strong> in a multi-zone design (core, distribution, LAN, DMZ, IoT, guest) under one <strong>Ryu</strong> controller (OpenFlow 1.3).</li>
+            <li>DHCP onboarding: known IoT devices auto-approved, everything else quarantined.</li>
+            <li>Per-host risk scoring every 10 s (packet rate, distinct IPs and ports, SYN and ICMP counts), attack detection and a live Flask-SocketIO dashboard with the real flow tables.</li>
+            <li>Validated with latency, iperf TCP/UDP and packet-loss tests under flood.</li>
+          </ul>
+        </div>
+        <div class="step wrong">
+          <h4>Limits I'd fix next</h4>
+          <ul>
+            <li><strong>Trust is based on IP addresses</strong>: a host that copies a server's static IP is treated as infrastructure. A real NAC binds identity to 802.1X or certificates.</li>
+            <li><strong>Inspection doesn't scale</strong>: approved flows copy packets to the controller. Fine in Mininet; production would use flow stats, sFlow/IPFIX or an IDS.</li>
+            <li>State lives in JSON files in <code>/tmp</code>: easy to debug, not concurrency-safe.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-grid two">
+        <figure class="diagram">
+          <svg viewBox="0 0 520 250" role="img" aria-labelledby="sdn-dg-t" style="min-width:0">
+            <title id="sdn-dg-t">Topology: core switch s1, distribution switches s2 and s3, access switches s4 LAN, s5 DMZ, s6 IoT under s2, and s7 guest under s3. A Ryu controller manages all seven.</title>
+            <rect class="dg-box accent" x="355" y="12" width="150" height="40" rx="8"/><text class="dg-t" x="430" y="37" text-anchor="middle">Ryu controller</text>
+            <path class="dg-l accent" d="M355 32H296" stroke-dasharray="4 3"/><text class="dg-s" x="326" y="25" text-anchor="middle">OF 1.3</text>
+            <rect class="dg-box" x="226" y="14" width="68" height="34" rx="6"/><text class="dg-t" x="260" y="36" text-anchor="middle">s1</text><text class="dg-zone-t" x="260" y="64" text-anchor="middle">core</text>
+            <path class="dg-l" d="M240 48l-80 40M280 48l80 40"/>
+            <rect class="dg-box" x="122" y="88" width="68" height="34" rx="6"/><text class="dg-t" x="156" y="110" text-anchor="middle">s2</text>
+            <rect class="dg-box" x="330" y="88" width="68" height="34" rx="6"/><text class="dg-t" x="364" y="110" text-anchor="middle">s3</text>
+            <text class="dg-zone-t" x="260" y="110" text-anchor="middle">distribution</text>
+            <path class="dg-l" d="M140 122l-90 52M156 122v52M172 122l90 52M364 122v52"/>
+            <rect class="dg-box" x="18" y="174" width="64" height="34" rx="6"/><text class="dg-t" x="50" y="196" text-anchor="middle">s4</text>
+            <rect class="dg-box" x="124" y="174" width="64" height="34" rx="6"/><text class="dg-t" x="156" y="196" text-anchor="middle">s5</text>
+            <rect class="dg-box" x="230" y="174" width="64" height="34" rx="6"/><text class="dg-t" x="262" y="196" text-anchor="middle">s6</text>
+            <rect class="dg-box warn" x="332" y="174" width="64" height="34" rx="6"/><text class="dg-t" x="364" y="196" text-anchor="middle">s7</text>
+            <text class="dg-s" x="50" y="226" text-anchor="middle">LAN</text><text class="dg-s" x="50" y="241" text-anchor="middle">h1 h2</text>
+            <text class="dg-s" x="156" y="226" text-anchor="middle">DMZ</text><text class="dg-s" x="156" y="241" text-anchor="middle">web ftp</text>
+            <text class="dg-s" x="262" y="226" text-anchor="middle">IoT</text><text class="dg-s" x="262" y="241" text-anchor="middle">collector iot1 iot2</text>
+            <text class="dg-s" x="364" y="226" text-anchor="middle">GUEST</text><text class="dg-s" x="364" y="241" text-anchor="middle">quarantined</text>
+          </svg>
+          <figcaption>7 switches, 4 host zones. Guests land on s7 and stay quarantined until approved.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/sdn-dashboard.webp" width="1100" height="566" loading="lazy" decoding="async" alt="The firewall's live dashboard: topology with approved hosts in green, quarantined in yellow and one blocked guest in red, plus host table and risk scores.">
+          <figcaption>The real dashboard after an attack: a guest that flooded the web server was blocked after 3 violations (red); two guests are still quarantined (yellow).</figcaption>
+        </figure>
+      </div>
+
+      <div class="demo" id="fw-demo">
+        <div class="demo-bar"><h4>Try it · a guest joins the network</h4><span class="note">the controller's documented rules, re-implemented in your browser</span></div>
+        <div class="demo-body fw-grid">
+          <div>
+            <svg class="fw-topo" viewBox="0 0 420 200" role="img" aria-label="Guest switch s7 with the new host laptop1">
+              <line x1="210" y1="34" x2="110" y2="90"/><line x1="210" y1="34" x2="310" y2="90"/>
+              <line x1="110" y1="110" x2="60" y2="160"/><line x1="110" y1="110" x2="160" y2="160"/><line x1="310" y1="110" x2="310" y2="160" id="fw-hostlink"/>
+              <g class="sw"><rect x="186" y="16" width="48" height="26" rx="5"/><text x="210" y="33" text-anchor="middle">s1</text></g>
+              <g class="sw"><rect x="86" y="88" width="48" height="26" rx="5"/><text x="110" y="105" text-anchor="middle">s2</text></g>
+              <g class="sw"><rect x="286" y="88" width="48" height="26" rx="5"/><text x="310" y="105" text-anchor="middle">s7</text></g>
+              <text class="zone" x="345" y="105">guest</text>
+              <g class="host approved"><circle cx="60" cy="168" r="10"/><text x="60" y="194" text-anchor="middle">web (DMZ)</text></g>
+              <g class="host approved"><circle cx="160" cy="168" r="10"/><text x="160" y="194" text-anchor="middle">h1 (LAN)</text></g>
+              <g class="host absent" id="fw-host"><circle cx="310" cy="168" r="12"/><text x="310" y="196" text-anchor="middle" id="fw-hostlabel">laptop1</text></g>
+            </svg>
+            <div class="fw-state" style="margin:.4rem 0 .8rem"><span>laptop1:</span> <span class="pill muted" id="fw-pill">not connected</span> <span id="fw-viol" class="mono" style="color:var(--muted)">violations 0 / 3</span></div>
+            <div class="fw-controls" role="group" aria-label="Demo actions">
+              <button class="btn small" type="button" data-fw="join">1 · Plug in laptop1</button>
+              <button class="btn small" type="button" data-fw="approve">2 · Admin approves</button>
+              <button class="btn small" type="button" data-fw="scan">Port scan</button>
+              <button class="btn small" type="button" data-fw="flood">Flood the web server</button>
+              <button class="btn small" type="button" data-fw="arp">ARP spoof</button>
+              <button class="btn small" type="button" data-fw="reset">Reset</button>
+            </div>
+          </div>
+          <div style="display:grid;gap:.8rem">
+            <div class="console" id="fw-log" aria-live="polite" aria-label="Controller log"></div>
+            <div class="flows-wrap">
+              <table class="flows" aria-label="Flow rules for laptop1">
+                <thead><tr><th>prio</th><th>match</th><th>action</th></tr></thead>
+                <tbody id="fw-flows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="demo-foot">Thresholds are the real ones: &gt; 20 destination ports in 10 s is a scan, &gt; 1,000 packets in 5 s is a flood, an IP claimed by a new MAC is ARP spoofing, 30 s cooldown per type, 3 violations = blocked on all 7 switches. The risk score (approved host above 70 → back to quarantine) is not simulated here.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================================================= MORE PROJECTS -->
+<section id="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <p class="kicker"><span class="led"></span>More projects</p>
+    <h2 id="more-title">More things I've built</h2>
+
+    <article class="card feature" id="anomaly" aria-labelledby="an-title" style="margin-top:1.5rem">
+      <p class="meta">10/2026 – present · personal project</p>
+      <h3 id="an-title">Network anomaly detection with an LLM diagnostic agent</h3>
+      <p>An AIOps pipeline for a telecom-style network. An <strong>LSTM autoencoder</strong> plus a stale-value rule decide <em>when and where</em> something is wrong. A <strong>tool-calling LLM agent</strong> then investigates each alarm and explains <em>why</em>: root cause, evidence, fix. Every fault is injected with a known cause, so the whole pipeline is scored against ground truth on a test month it never trained on.</p>
+      <ul class="tagrow"><li>PyTorch</li><li>scikit-learn</li><li>NVIDIA API tool calling</li><li>InfluxDB</li><li>Grafana</li><li>containerlab</li><li>Docker Compose</li></ul>
+      <div class="metrics">
+        <div class="metric good"><b>36 / 40</b><span>test-month incidents detected <em>and</em> correctly diagnosed, 0 false alarms</span></div>
+        <div class="metric good"><b>10 / 10</b><span>decoy windows (normal data shown as alarms) dismissed instead of inventing a problem</span></div>
+        <div class="metric good"><b>15 / 15</b><span>real faults caught on an emulated network (containerlab), F1 0.92 on a run recorded after the method was frozen</span></div>
+      </div>
+
+      <div class="table-wrap" style="margin:.5rem 0 1rem">
+        <table class="data">
+          <caption class="sr-only">Detectors on the test month (40 incidents)</caption>
+          <thead><tr><th>Detector, test month</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Caught</th></tr></thead>
+          <tbody>
+            <tr><td>Isolation Forest (7 raw metrics)</td><td class="num">1.00</td><td class="num">0.47</td><td class="num">0.64</td><td class="num">19 / 40</td></tr>
+            <tr><td>Isolation Forest + hour &amp; wiggle features</td><td class="num">0.76</td><td class="num">0.62</td><td class="num">0.68</td><td class="num">25 / 40</td></tr>
+            <tr><td>LSTM autoencoder</td><td class="num">1.00</td><td class="num">0.78</td><td class="num">0.87</td><td class="num">31 / 40</td></tr>
+            <tr class="best"><td>LSTM autoencoder + stale-value rule</td><td class="num">1.00</td><td class="num">0.93</td><td class="num">0.96</td><td class="num">37 / 40</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="demo" id="an-demo" style="margin-top:.5rem">
+        <div class="demo-bar"><h4>Replay · every alarm on the test month, and what the agent said</h4><span class="note">real data and saved diagnoses from the repo</span></div>
+        <div class="demo-body">
+          <div class="an-controls">
+            <div class="field"><label for="an-select">Alarm</label><select id="an-select" disabled><option>Loading alarms…</option></select></div>
+            <div class="field"><label for="an-metric">Metric</label><select id="an-metric" disabled></select></div>
+          </div>
+          <div class="an-grid">
+            <div>
+              <svg class="an-chart" id="an-chart" viewBox="0 0 640 260" role="img" aria-label="Metric over time with the alarm window and the true incident window"></svg>
+              <div class="an-legend"><span><i class="l-line"></i>metric (device)</span><span><i class="l-alarm"></i>alarm raised by the detector</span><span><i class="l-truth"></i>true incident (injected label)</span></div>
+            </div>
+            <div class="verdict" id="an-verdict" aria-live="polite"><p style="color:var(--muted);margin:0">Pick an alarm to read the agent's diagnosis.</p></div>
+          </div>
+        </div>
+        <p class="demo-foot">47 alarms: 37 raised by the detectors on the test month plus 10 decoys. The one wrong diagnosis is in the list too: a dead link read as a stuck sensor. It was left unfixed on purpose, because changing the prompt after seeing a test-month mistake would be tuning on the test set.</p>
+        <noscript><p class="demo-foot">Turn on JavaScript to load the replay.</p></noscript>
+      </div>
+
+      <figure class="shot" style="margin-top:1rem">
+        <img src="assets/img/anomaly-grafana.webp" width="1100" height="548" loading="lazy" decoding="async" alt="Grafana dashboard: headline numbers, metrics per device, red alarm bands with the agent's diagnosis in the tooltip.">
+        <figcaption>The Docker Compose demo: Grafana replays the test month; hover a red alarm band to read the agent's diagnosis.</figcaption>
+      </figure>
+      <div class="card-links" style="margin-top:1rem">
+        <a href="https://github.com/KnissMootez/Anomaly-Detection">Code and full write-up →</a>
+      </div>
+    </article>
+
+    <div class="cards" style="margin-top:1rem">
+      <article class="card play" id="aimldle" aria-labelledby="aimldle-title">
+        <p class="meta">Live · play it daily</p>
+        <h3 id="aimldle-title">AIMLdle</h3>
+        <p>A daily Loldle-style guessing game for AI and ML concepts. Each guess shows which attributes match, and every round ends with a short explanation. Josh Starmer (StatQuest) commented on the launch post.</p>
+        <ul class="tagrow"><li>TypeScript</li><li>Vite</li><li>GitHub Pages</li></ul>
+        <div class="card-links">
+          <a href="https://knissmootez.github.io/AIMLdle/"><svg aria-hidden="true" style="width:14px;height:14px;display:inline;vertical-align:-2px"><use href="#i-play"/></svg> Play today's round →</a>
+          <a href="https://github.com/KnissMootez/AIMLdle">Code</a>
+        </div>
+      </article>
+
+      <article class="card" id="smartair" aria-labelledby="air-title">
+        <p class="meta">11/2025 – 12/2025 · ENIT IoT project</p>
+        <h3 id="air-title">Smart Air: IoT air-quality node with short-term forecasts</h3>
+        <p>An ESP32 with particle and gas sensors uploads over <strong>cellular GPRS</strong>; 8,000+ self-collected readings. Recurrent models lost to a naive baseline, so I restructured to short-horizon, multi-output prediction with an ensemble: <strong>28.8% (TVOC) and 26.8% (eCO2) lower MAE</strong> than the naive baseline, served live through a Flask API.</p>
+        <p style="font-size:.88rem;color:var(--muted)">What the numbers mean: on gases R² ≈ 0, so the model mostly <em>smooths</em> sensor noise instead of anticipating spikes. On particles it barely beats "repeat the last value". The repo lists the evaluation fixes still to make.</p>
+        <ul class="tagrow"><li>ESP32</li><li>SDS011 · SGP30</li><li>SIM800C</li><li>scikit-learn</li><li>Flask</li></ul>
+        <div class="card-links"><a href="https://github.com/KnissMootez/Smart-Air">Code →</a></div>
+      </article>
+
+      <article class="card" aria-labelledby="sdl-title">
+        <p class="meta">C++ · SDL2</p>
+        <h3 id="sdl-title">2D game in C++ and SDL2</h3>
+        <p>A 2D game with a game loop, sprites, an interactive menu and an object-oriented class design. The most code I've written myself, mostly without AI.</p>
+        <ul class="tagrow"><li>C++</li><li>SDL2</li><li>OOP</li></ul>
+        <div class="card-links"><a href="https://github.com/KnissMootez/2D-SDL-Game">Code →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= EXPERIENCE -->
+<section id="experience" aria-labelledby="exp-title">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker"><span class="led"></span>Experience</p>
+      <h2 id="exp-title">Where I've worked</h2>
+      <ol class="timeline">
+        <li>
+          <h3>AI &amp; Data Engineering Intern · Huawei</h3>
+          <span class="when">Sales &amp; Solutions Dept. · end-of-study internship · 02/2026 – 08/2026</span>
+          <p>Sole project: NetworkAnalyzer, an LLM-powered analytics copilot for mobile network operators on Huawei's SmartCare platform. <a href="#networkanalyzer">Case study</a>.</p>
+        </li>
+        <li>
+          <h3>Data &amp; Monitoring Engineering Intern · DevNet Tunisie</h3>
+          <span class="when">07/2025 – 08/2025</span>
+          <p>Application-level server-health monitoring for core services (Apache, MySQL).</p>
+        </li>
+        <li>
+          <h3>Network Monitoring &amp; Data Intern · CIMS, Ministry of Health</h3>
+          <span class="when">07/2024</span>
+          <p>Monitoring of switches, servers and network equipment across the ministry's infrastructure.</p>
+        </li>
+      </ol>
+    </div>
+    <div>
+      <p class="kicker"><span class="led"></span>Education</p>
+      <h2>Where I studied</h2>
+      <ol class="timeline">
+        <li>
+          <h3>ICT Engineering · ENIT</h3>
+          <span class="when">École Nationale d'Ingénieurs de Tunis · 09/2023 – 09/2026</span>
+          <p>Machine learning, networking and systems. Member of G2FOSS.</p>
+        </li>
+        <li>
+          <h3>Physics / Chemistry preparatory cycle · FST</h3>
+          <span class="when">2019 – 2023</span>
+          <p>Ranked 167th nationally in the engineering entrance exam.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= SKILLS -->
+<section id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <p class="kicker"><span class="led"></span>Skills</p>
+    <h2 id="skills-title">What I work with</h2>
+    <p class="lede" style="margin-bottom:2rem">Grouped by area. The case studies above show where each one was used.</p>
+    <div class="skills">
+      <div class="skill-group"><h3>AI / LLM</h3><ul class="tags"><li>Agentic RAG</li><li>LLM agents with tool calling</li><li>LangGraph</li><li>Prompt engineering</li><li>AWS Bedrock</li><li>NVIDIA NIM</li><li>BM25 + FAISS</li><li>Knowledge graphs</li><li>Text-to-SQL</li></ul></div>
+      <div class="skill-group"><h3>Machine learning</h3><ul class="tags"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li><li>Time series</li><li>Anomaly detection</li></ul></div>
+      <div class="skill-group"><h3>Software &amp; cloud</h3><ul class="tags"><li>Python</li><li>SQL</li><li>FastAPI</li><li>Flask</li><li>REST</li><li>WebSockets</li><li>Docker</li><li>Git</li><li>Linux</li><li>AWS</li><li>OpenStack</li><li>C / C++</li><li>C# / .NET</li></ul></div>
+      <div class="skill-group"><h3>Networks &amp; telecom</h3><ul class="tags"><li>TCP/IP</li><li>SDN / NFV</li><li>Ryu / OpenFlow</li><li>Mininet</li><li>Open vSwitch</li><li>5G slicing concepts</li><li>Zabbix</li><li>Grafana</li><li>InfluxDB</li><li>VMware</li></ul></div>
+      <div class="skill-group"><h3>IoT</h3><ul class="tags"><li>ESP32 / STM32</li><li>MQTT</li><li>CoAP</li><li>LoRa</li></ul></div>
+    </div>
+
+    <div class="two-col" style="margin-top:3rem">
+      <div>
+        <h3 class="kicker" style="font-size:.78rem">Certifications</h3>
+        <ul class="plain-list">
+          <li>NVIDIA · Fundamentals of Deep Learning<span>2025</span></li>
+          <li>NVIDIA · Rapid Application Development with LLMs<span>2025</span></li>
+          <li>DataCamp · Data Scientist Professional<span>2025</span></li>
+          <li>DataCamp · AI Engineer for Data Scientists, Associate<span>2025</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="kicker" style="font-size:.78rem">Languages</h3>
+        <ul class="plain-list">
+          <li>Arabic<span>native</span></li>
+          <li>English<span>C1</span></li>
+          <li>French<span>B2</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= NOW -->
+<section id="now" aria-labelledby="now-title">
+  <div class="wrap">
+    <p class="kicker"><span class="led"></span>Now</p>
+    <h2 id="now-title">What I'm working on</h2>
+    <div class="now">
+      <p class="updated">Updated November 2026</p>
+      <p>Adding <strong>slice isolation</strong> to the 5G slicing agent: drop rules in the controller, reachability checks in the verifier, and a leak test in CI that proves the verifier can say no. Next: re-run the clean-machine evaluation with the two new isolation intents.</p>
+      <p style="margin:0">I'm looking for a first full-time role as an <strong>AI engineer</strong> or a <strong>network / telecom engineer</strong>. <a href="#contact">Get in touch</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= CONTACT -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker"><span class="led"></span>Contact</p>
+      <h2 id="contact-title">Let's talk</h2>
+      <p class="lede">Based in Tunis. Email is fastest. My CV comes in two versions: one for AI engineering roles, one for network and telecom roles.</p>
+      <div class="btns" style="margin-top:1.2rem">
+        <a class="btn primary" href="assets/cv/Mootez_Kniss_CV_AI.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg>CV · AI engineer (PDF)</a>
+        <a class="btn" href="assets/cv/Mootez_Kniss_CV_Network_Telecom.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg>CV · Network / telecom (PDF)</a>
+      </div>
+    </div>
+    <ul class="contact-list">
+      <li><a href="mailto:knissmootez@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Email<small>knissmootez@gmail.com</small></span></a></li>
+      <li><a href="https://www.linkedin.com/in/mootez-kniss"><svg aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn<small>in/mootez-kniss</small></span></a></li>
+      <li><a href="https://github.com/KnissMootez"><svg aria-hidden="true"><use href="#i-github"/></svg><span>GitHub<small>KnissMootez</small></span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="made-with"><strong>Built with Claude.</strong></span> This site was designed and coded with Claude, Anthropic's AI assistant, working from my notes and repositories. The projects, results and mistakes on it are mine, and every number links back to its source.</p>
+    <p class="mono" style="font-size:.8rem">© 2026 Mootez Kniss · plain HTML, CSS &amp; JS · no trackers</p>
+  </div>
+</footer>
+</body>
+</html>
