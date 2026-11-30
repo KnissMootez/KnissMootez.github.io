@@ -77,24 +77,34 @@
     });
     select(0);
 
-    // Same question, three runs (defense slide 40).
+    // Same question before the fix (three runs, nothing changed) and after it. From my defense slides.
     var runBtn = $("#csr-run"), out = $("#csr-out");
     var runs = [
-      ["38.77%", "“so nearly 61% of attempts are failing”"],
-      ["98.89%", "“based on the average dropped call rate”"],
-      ["0%", "“which indicates a critical issue”"]
+      ["warn", "before the fix, run 1 → 38.77%  “so nearly 61% of attempts are failing”"],
+      ["warn", "before the fix, run 2 → 98.89%  “based on the average dropped call rate”"],
+      ["bad", "before the fix, run 3 → 0%  “which indicates a critical issue”"]
+    ];
+    var after = [
+      ["info", "-- the fix --"],
+      ["ok", "after: “The database does not contain a direct metric for call setup success rate.”"],
+      ["ok", "       closest available metric: dropped call rate, 1.552% (live figure)"],
+      ["ok", "       “it excludes failed attempts to initiate calls, so it cannot answer this”"]
     ];
     var n = 0;
     function line(cls, txt) { var d = el("div", cls ? { class: cls } : null); d.textContent = txt; out.appendChild(d); out.scrollTop = out.scrollHeight; }
-    function reset() { out.innerHTML = ""; line("t", "> What is the call setup success rate?"); n = 0; runBtn.lastChild.textContent = "Run it"; }
+    function label(t) { runBtn.lastChild.textContent = t; }
+    function reset() { out.innerHTML = ""; line("t", "> What is the call setup success rate?"); n = 0; label("Run it"); }
     reset();
     runBtn.addEventListener("click", function () {
-      if (n === 3) { reset(); return; }
-      var r = runs[n];
-      line(n === 2 ? "bad" : "warn", "run " + (n + 1) + " → " + r[0] + "  " + r[1]);
-      n++;
-      if (n === 3) { line("info", "schema: no call-setup-success column exists. All three numbers are invented."); runBtn.lastChild.textContent = "Start over"; }
-      else runBtn.lastChild.textContent = "Run again";
+      if (n === 4) { reset(); return; }
+      if (n < 3) {
+        line(runs[n][0], runs[n][1]); n++;
+        label(n < 3 ? "Run again" : "Apply the fix");
+        if (n === 3) line("t", "nothing changed between these runs. no such column exists.");
+        return;
+      }
+      after.forEach(function (a) { line(a[0], a[1]); });
+      n = 4; label("Start over");
     });
   })();
 

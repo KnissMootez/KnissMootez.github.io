@@ -27,6 +27,44 @@
     paintToggle();
   }
 
+  /* ---------------- Demos: collapsed behind a button on phones ---------------- */
+  document.querySelectorAll(".demo").forEach(function (demo, i) {
+    var bar = demo.querySelector(".demo-bar");
+    if (!bar) return;
+    var id = demo.id || ("demo-" + i);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn small demo-toggle";
+    btn.setAttribute("aria-controls", id);
+    bar.appendChild(btn);
+    function set(open) {
+      demo.classList.toggle("collapsed", !open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Hide demo" : "Try the demo";
+    }
+    // Collapsed by default; the class only hides content below 760px (see site.css).
+    set(false);
+    btn.addEventListener("click", function () { set(demo.classList.contains("collapsed")); });
+  });
+
+  /* Diagrams and screenshots: also folded on phones (CSS hides .folded below 760px only). */
+  document.querySelectorAll("figure.diagram, figure.shot").forEach(function (fig, i) {
+    if (!fig.id) fig.id = "fig-" + i;
+    var label = fig.classList.contains("diagram") ? "diagram" : "screenshot";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn small fold-btn";
+    btn.setAttribute("aria-controls", fig.id);
+    fig.parentNode.insertBefore(btn, fig);
+    function set(open) {
+      fig.classList.toggle("folded", !open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = (open ? "Hide " : "Show ") + label;
+    }
+    set(false);
+    btn.addEventListener("click", function () { set(fig.classList.contains("folded")); });
+  });
+
   /* ---------------- Topology ---------------- */
   var svg = document.getElementById("topo");
   if (!svg) return;

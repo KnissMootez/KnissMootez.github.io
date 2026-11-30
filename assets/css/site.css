@@ -211,6 +211,7 @@ section + section { border-top: 1px solid var(--line); }
 .metric.warn b { color: var(--warn); }
 
 .case-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+.case-grid > *, .hero-grid > *, .sl-grid > *, .an-grid > *, .fw-grid > * { min-width: 0; }
 @media (min-width: 960px) { .case-grid.two { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Demo frame ---------- */
@@ -249,6 +250,16 @@ section + section { border-top: 1px solid var(--line); }
 .pill.warn { background: var(--warn-soft); color: var(--warn); }
 .pill.info { background: var(--info-soft); color: var(--info); }
 .pill.muted { background: var(--surface-2); color: var(--muted); }
+
+.demo-toggle, .fold-btn { display: none; }
+@media (max-width: 759px) {
+  .demo-toggle { display: inline-flex; }
+  .fold-btn { display: inline-flex; margin-top: 1rem; }
+  .folded { display: none !important; }
+  #networkanalyzer table.data th:last-child, #networkanalyzer table.data td:last-child { display: none; }
+  .demo.collapsed > :not(.demo-bar) { display: none !important; }
+  .demo.collapsed .demo-bar { border-bottom: 0; }
+}
 
 /* slicing demo */
 .sl-grid { display: grid; gap: 1rem; }

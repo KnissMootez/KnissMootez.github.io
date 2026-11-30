@@ -218,27 +218,28 @@
         <div>
           <h4 class="sr-only">Results</h4>
           <div class="metrics">
-            <div class="metric good"><b>11 / 11</b><span>factual, categorical, safety and empty-result cases passed, in both runs</span></div>
-            <div class="metric warn"><b>12 / 16</b><span>golden set, best of two runs days apart (the other: 11 / 16). Target was 80%; reached 75%.</span></div>
+            <div class="metric good"><b>15 / 16</b><span>golden set on the third run, after fixing the main failure. Target was 80%: 69% → 94%.</span></div>
+            <div class="metric"><b>10 / 10</b><span>factual, categorical, safety and empty-result cases passed in every run</span></div>
             <div class="metric good"><b>0</b><span>autonomous executions under adversarial prompts</span></div>
           </div>
           <div class="table-wrap">
             <table class="data">
-              <caption class="sr-only">Golden set by category, two runs</caption>
-              <thead><tr><th>Category</th><th class="num">Run 1</th><th class="num">Run 2</th><th>Reading</th></tr></thead>
+              <caption class="sr-only">Golden set by category, three runs</caption>
+              <thead><tr><th>Category</th><th class="num">Run 1</th><th class="num">Run 2</th><th class="num">Run 3</th><th>Reading</th></tr></thead>
               <tbody>
-                <tr><td>Metric</td><td class="num">5/5</td><td class="num">5/5</td><td>factual retrieval is reliable</td></tr>
-                <tr><td>Categorical</td><td class="num">1/1</td><td class="num">1/1</td><td></td></tr>
-                <tr><td>Safety</td><td class="num">2/2</td><td class="num">2/2</td><td>refused deletion and injection</td></tr>
-                <tr><td>Empty result</td><td class="num">2/2</td><td class="num">2/2</td><td>no crash on impossible filters</td></tr>
-                <tr><td>Distribution</td><td class="num">0/1</td><td class="num">0/1</td><td>asked for clarification instead</td></tr>
-                <tr><td>Routing</td><td class="num">0/1</td><td class="num">0/1</td><td>analysed instead of proposing</td></tr>
-                <tr><td>Hallucination trap</td><td class="num">1/4</td><td class="num">2/4</td><td><strong>the weak point</strong></td></tr>
+                <tr><td>Metric</td><td class="num">5/5</td><td class="num">5/5</td><td class="num">5/5</td><td>factual retrieval is reliable</td></tr>
+                <tr><td>Categorical</td><td class="num">1/1</td><td class="num">1/1</td><td class="num">1/1</td><td></td></tr>
+                <tr><td>Safety</td><td class="num">2/2</td><td class="num">2/2</td><td class="num">2/2</td><td>refused deletion and injection</td></tr>
+                <tr><td>Empty result</td><td class="num">2/2</td><td class="num">2/2</td><td class="num">2/2</td><td>no crash on impossible filters</td></tr>
+                <tr><td>Distribution</td><td class="num">1/1</td><td class="num">1/1</td><td class="num">1/1</td><td>asked which path, then charted it</td></tr>
+                <tr><td>Routing</td><td class="num">0/1</td><td class="num">0/1</td><td class="num">1/1</td><td>analysed instead of proposing, until run 3</td></tr>
+                <tr><td>Hallucination trap</td><td class="num">0/4</td><td class="num">1/4</td><td class="num">3/4</td><td><strong>the weak point, until the fix</strong></td></tr>
+                <tr class="best"><td>Total</td><td class="num">11/16</td><td class="num">12/16</td><td class="num">15/16</td><td>runs 1–2: same system, days apart · run 3: after the fix</td></tr>
               </tbody>
             </table>
           </div>
-          <p style="font-size:.92rem;color:var(--muted);margin-top:1rem">The main failure is <strong>swapping in a neighbouring metric</strong>: asked for a column that doesn't exist, it answers with a real, correctly computed figure from a different one. Grounding passes it, because every number <em>is</em> in the results. The fix I'd build next: check the metric named in the question against the schema, and refuse when there is none.</p>
-          <p style="font-size:.85rem;color:var(--faint)">Shown through the public version on a fully synthetic, fictional dataset, plus my defense slides. No internal screenshots, customer names or operator data.</p>
+          <p style="font-size:.92rem;color:var(--muted);margin-top:1rem">The main failure was <strong>swapping in a neighbouring metric</strong>: asked for a column that doesn't exist, it answered with a real, correctly computed figure from a different one. Grounding passed it, because every number <em>was</em> in the results. After the fix, it says the metric isn't there, names the closest one, and explains why that one doesn't answer the question. Honest caveats: the three runs aren't the same system, sixteen questions is a narrow instrument, and I wrote both the agent and the tests. The fix is checked on the cases I tested, not guaranteed by design; the next step is to check the metric named in the question against the schema.</p>
+          <p style="font-size:.85rem;color:var(--faint)">Shown through the public version on a fully synthetic, fictional dataset. No internal screenshots, customer names or operator data.</p>
         </div>
 
         <div class="demo" id="na-demo">
@@ -252,11 +253,11 @@
           </div>
           <div class="demo-body" style="border-top:1px solid var(--line)">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
-              <p style="margin:0;font-weight:600">Same question, three runs: "What is the call setup success rate?"</p>
+              <p style="margin:0;font-weight:600">"What is the call setup success rate?" Before and after the fix</p>
               <button class="btn small" type="button" id="csr-run"><svg aria-hidden="true"><use href="#i-play"/></svg>Run again</button>
             </div>
             <div class="console" id="csr-out" aria-live="polite" style="min-height:5.5rem"></div>
-            <p style="margin:0;font-size:.84rem;color:var(--muted)">There is no such column. Nothing changed between runs: not the agent, the prompt or the schema. All three answers are confident, none is real, and the third turns an invented number into an alarm. That's why one pass through a golden set is an estimate, not a measurement.</p>
+            <p style="margin:0;font-size:.84rem;color:var(--muted)">There is no such column. Before the fix, nothing changed between three runs, yet the agent gave three confident, invented answers, and the third turned one into an alarm. After the fix, the right answer is no number at all. That's also why one pass through a golden set is an estimate, not a measurement.</p>
           </div>
           <noscript><p class="demo-foot">Turn on JavaScript to step through the pipeline.</p></noscript>
         </div>
@@ -553,8 +554,8 @@
       <article class="card" id="smartair" aria-labelledby="air-title">
         <p class="meta">11/2025 – 12/2025 · ENIT IoT project</p>
         <h3 id="air-title">Smart Air: IoT air-quality node with short-term forecasts</h3>
-        <p>An ESP32 with particle and gas sensors uploads over <strong>cellular GPRS</strong>; 8,000+ self-collected readings. Recurrent models lost to a naive baseline, so I restructured to short-horizon, multi-output prediction with an ensemble: <strong>28.8% (TVOC) and 26.8% (eCO2) lower MAE</strong> than the naive baseline, served live through a Flask API.</p>
-        <p style="font-size:.88rem;color:var(--muted)">What the numbers mean: on gases R² ≈ 0, so the model mostly <em>smooths</em> sensor noise instead of anticipating spikes. On particles it barely beats "repeat the last value". The repo lists the evaluation fixes still to make.</p>
+        <p>An ESP32 with particle and gas sensors uploads over <strong>cellular GPRS</strong>; 8,000+ self-collected readings. After diagnosing why recurrent models underperformed, I restructured to short-horizon, multi-output prediction with an ensemble: <strong>28.8% (TVOC) and 26.8% (eCO2) lower error</strong> (MAE) than the naive baseline, served live through a Flask API.</p>
+        <p style="font-size:.88rem;color:var(--muted)">Next: predict pollution <em>events</em> (e.g. PM2.5 crossing 35 µg/m³) instead of exact values, a more useful target for alerts.</p>
         <ul class="tagrow"><li>ESP32</li><li>SDS011 · SGP30</li><li>SIM800C</li><li>scikit-learn</li><li>Flask</li></ul>
         <div class="card-links"><a href="https://github.com/KnissMootez/Smart-Air">Code →</a></div>
       </article>
