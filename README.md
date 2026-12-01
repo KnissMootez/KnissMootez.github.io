@@ -12,7 +12,7 @@ This site was designed and coded with **Claude** (Anthropic's AI assistant), wor
 
 ## How it's made
 
-- Plain HTML, CSS and vanilla JavaScript. No framework, no build step, no trackers.
+- Plain HTML, CSS and vanilla JavaScript. No framework, no build step. Cookie-free visit counts with GoatCounter (page views and CV downloads, no personal data).
 - Served by GitHub Pages straight from the repository root.
 - Light and dark themes, keyboard navigable, honours `prefers-reduced-motion`.
 
