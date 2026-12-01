@@ -8,7 +8,7 @@ Case studies (NetworkAnalyzer, intent-based 5G slicing over SDN, SDN dynamic fir
 
 ## Built with Claude
 
-This site was designed and coded with **Claude** (Anthropic's AI assistant), working from my notes, my defense slides and my public repositories. The projects, results and mistakes described on it are mine; every number traces back to a repo.
+This site was designed and coded with **Claude** (Anthropic's AI assistant), working from my notes and my public repositories. The projects, results and mistakes described on it are mine; every number traces back to a repo.
 
 ## How it's made
 
