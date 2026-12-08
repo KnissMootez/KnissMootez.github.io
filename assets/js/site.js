@@ -65,6 +65,23 @@
     btn.addEventListener("click", function () { set(fig.classList.contains("folded")); });
   });
 
+  /* Silent demo clips: play only while on screen, never under reduced motion,
+     and never restart one the visitor paused (native controls stay available). */
+  document.querySelectorAll("video.autoplay").forEach(function (v) {
+    var userPaused = false, ours = false, seen = false;
+    v.addEventListener("pause", function () { if (!ours && !v.ended) userPaused = true; ours = false; });
+    v.addEventListener("play", function () { userPaused = false; });
+    function update() {
+      var should = seen && !userPaused && !reduceMotion.matches && !document.hidden;
+      if (should && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if (!should && !v.paused) { ours = true; v.pause(); }
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; update(); }, { threshold: 0.35 }).observe(v);
+    }
+    document.addEventListener("visibilitychange", update);
+  });
+
   /* ---------------- Topology ---------------- */
   var svg = document.getElementById("topo");
   if (!svg) return;

@@ -25,6 +25,7 @@
   </script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/slice-film.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -161,6 +162,28 @@
         </div>
       </div>
 
+      <div class="lead-grid">
+        <figure class="proof">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">NetworkAnalyzer · public version, synthetic data</span></div>
+            <video class="autoplay" width="860" height="726" muted loop playsinline controls preload="none" poster="assets/img/networkanalyzer-poster.webp" aria-label="Screen recording of the copilot: it reasons about a request to break subscribers down by technology, answers with a chart and a migration strategy per group, then asks a clarifying question before writing SQL for a vague one.">
+              <source src="assets/video/networkanalyzer-copilot.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="lead-cap"><b>The copilot at work</b> (sped up about 2×): "drill the subscriber base down by technology and tell me what to do with each group" becomes reasoning, SQL, a chart and a migration plan per group. Asked something vague ("how is Ba Sing Se?"), it asks what you mean before querying.</figcaption>
+        </figure>
+        <div class="lead-side">
+          <figure class="proof">
+            <img src="assets/img/na-grounded.webp" width="786" height="420" loading="lazy" decoding="async" alt="The copilot refusing to propose a fixed-wireless campaign for two regions: no subscriber there uses more than 4 GB a month, far below the 30 GB eligibility threshold.">
+            <figcaption><b>It says no when the data says no.</b> Asked for a fixed-wireless campaign in two regions, it finds no eligible subscriber and explains why instead of inventing a target list.</figcaption>
+          </figure>
+          <figure class="proof">
+            <img src="assets/img/na-approve.webp" width="666" height="522" loading="lazy" decoding="async" alt="Ops portal review card for a proposed campaign targeting 444 subscribers, with Approve and Deny buttons.">
+            <figcaption><b>A person decides.</b> A proposed campaign lands in the ops portal; nothing is written to the database until someone approves it.</figcaption>
+          </figure>
+        </div>
+      </div>
+
       <div class="steps">
         <div class="step">
           <h4>Problem</h4>
@@ -186,6 +209,11 @@
           </ul>
         </div>
       </div>
+
+      <figure class="proof narrow" style="margin-top:1rem">
+        <img src="assets/img/na-sim-bug.webp" width="1100" height="494" loading="lazy" decoding="async" alt="Bar chart of dropped call rate. Before the fix, cells under an active alarm 0.307% versus clean cells 0.325% (0.94 times). After the fix, 0.638% versus 0.326% (1.96 times).">
+        <figcaption><b>The simulator bug, measured.</b> Before the fix, cells under an active alarm dropped <em>fewer</em> calls than clean ones (0.94×), so any "alarms hurt service" analysis would have been wrong. After wiring alarms into the KPIs: 1.96×.</figcaption>
+      </figure>
 
       <figure class="diagram" style="margin-top:1rem">
         <svg viewBox="0 0 980 250" role="img" aria-labelledby="na-dg-t">
@@ -238,7 +266,9 @@
               </tbody>
             </table>
           </div>
-          <p style="font-size:.92rem;color:var(--muted);margin-top:1rem">The main failure was <strong>swapping in a neighbouring metric</strong>: asked for a column that doesn't exist, it answered with a real, correctly computed figure from a different one. Grounding passed it, because every number <em>was</em> in the results. After the fix, it says the metric isn't there, names the closest one, and explains why that one doesn't answer the question. Honest caveats: the three runs aren't the same system, sixteen questions is a narrow instrument, and I wrote both the agent and the tests. The fix is checked on the cases I tested, not guaranteed by design; the next step is to check the metric named in the question against the schema.</p>
+          <details class="more"><summary>What the main failure was, and honest caveats</summary>
+          <p style="font-size:.92rem;color:var(--muted)">The main failure was <strong>swapping in a neighbouring metric</strong>: asked for a column that doesn't exist, it answered with a real, correctly computed figure from a different one. Grounding passed it, because every number <em>was</em> in the results. After the fix, it says the metric isn't there, names the closest one, and explains why that one doesn't answer the question. Honest caveats: the three runs aren't the same system, sixteen questions is a narrow instrument, and I wrote both the agent and the tests. The fix is checked on the cases I tested, not guaranteed by design; the next step is to check the metric named in the question against the schema.</p>
+          </details>
           <p style="font-size:.85rem;color:var(--faint)">Shown through the public version on a fully synthetic, fictional dataset. No internal screenshots, customer names or operator data.</p>
         </div>
 
@@ -258,6 +288,10 @@
             </div>
             <div class="console" id="csr-out" aria-live="polite" style="min-height:5.5rem"></div>
             <p style="margin:0;font-size:.84rem;color:var(--muted)">There is no such column. Before the fix, nothing changed between three runs, yet the agent gave three confident, invented answers, and the third turned one into an alarm. After the fix, the right answer is no number at all. That's also why one pass through a golden set is an estimate, not a measurement.</p>
+            <figure class="proof">
+              <img src="assets/img/na-csr-after.webp" width="836" height="306" loading="lazy" decoding="async" alt="The copilot answering that the database has no call setup success rate, naming dropped call rate as the closest metric and explaining why it does not answer the question.">
+              <figcaption>The real answer after the fix, from the public version.</figcaption>
+            </figure>
           </div>
           <noscript><p class="demo-foot">Turn on JavaScript to step through the pipeline.</p></noscript>
         </div>
@@ -277,6 +311,71 @@
           <a class="btn small" href="https://github.com/KnissMootez/Intent-Based-5G-Slicing/blob/main/results/eval-latest.md">Evaluation report</a>
         </div>
       </div>
+
+      <figure class="film" id="sl-film" aria-labelledby="sl-film-cap">
+        <div class="film-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="film-title">slicing agent · recorded runs</span>
+          <div class="film-tabs" role="group" aria-label="Choose a run">
+            <button type="button" aria-pressed="true">Deploy<i aria-hidden="true"></i></button>
+            <button type="button" aria-pressed="false">Repair<i aria-hidden="true"></i></button>
+            <button type="button" aria-pressed="false">Refuse<i aria-hidden="true"></i></button>
+          </div>
+          <button type="button" class="film-pause" aria-pressed="false" aria-label="Pause animation">
+            <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>
+          </button>
+        </div>
+        <div class="film-stage">
+          <div class="film-net">
+            <span class="film-badge" aria-hidden="true"></span>
+            <span class="film-stamp" aria-hidden="true"></span>
+            <svg class="film-svg" viewBox="0 0 560 300" aria-hidden="true" focusable="false">
+              <defs><pattern id="film-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
+              <rect x="-20" y="-40" width="600" height="360" fill="url(#film-grid)"/>
+              <g class="links">
+                <path d="M46 90L130 150M46 150H130M46 210L130 150"/>
+                <path d="M130 150L280 62L430 150"/>
+                <path d="M130 150L220 238H340L430 150"/>
+                <path d="M430 150L514 90M430 150H514M430 150L514 210"/>
+              </g>
+              <path class="lane-halo" data-lane="fast" d="M46 90L130 150L280 62L430 150L514 90"/>
+              <path class="lane-halo" data-lane="slow" d="M46 90L130 150L220 238H340L430 150L514 90"/>
+              <path class="lane" data-lane="fast" d="M46 90L130 150L280 62L430 150L514 90"/>
+              <path class="lane" data-lane="slow" d="M46 90L130 150L220 238H340L430 150L514 90"/>
+              <g class="pk-layer"></g>
+              <text class="plabel" data-path="fast" x="280" y="30" text-anchor="middle">fast · 2 ms round trip</text>
+              <text class="plabel" data-path="slow" x="280" y="278" text-anchor="middle">slow · 14 ms round trip</text>
+              <text class="dlabel" x="280" y="231" text-anchor="middle">7 ms</text>
+              <g class="sw ingress"><rect x="108" y="136" width="44" height="28" rx="6"/><text x="130" y="155" text-anchor="middle">s1</text></g>
+              <g class="sw"><rect x="258" y="48" width="44" height="28" rx="6"/><text x="280" y="67" text-anchor="middle">s5</text></g>
+              <g class="sw"><rect x="198" y="224" width="44" height="28" rx="6"/><text x="220" y="243" text-anchor="middle">s3</text></g>
+              <g class="sw"><rect x="318" y="224" width="44" height="28" rx="6"/><text x="340" y="243" text-anchor="middle">s4</text></g>
+              <g class="sw"><rect x="408" y="136" width="44" height="28" rx="6"/><text x="430" y="155" text-anchor="middle">s2</text></g>
+              <g class="host slice-end"><circle cx="46" cy="90" r="9"/><text x="46" y="72" text-anchor="middle">h1</text></g>
+              <g class="host"><circle cx="46" cy="150" r="9"/><text x="46" y="132" text-anchor="middle">h3</text></g>
+              <g class="host"><circle cx="46" cy="210" r="9"/><text x="46" y="235" text-anchor="middle">h9</text></g>
+              <g class="host slice-end"><circle cx="514" cy="90" r="9"/><text x="514" y="72" text-anchor="middle">h2</text></g>
+              <g class="host"><circle cx="514" cy="150" r="9"/><text x="514" y="132" text-anchor="middle">h4</text></g>
+              <g class="host"><circle cx="514" cy="210" r="9"/><text x="514" y="235" text-anchor="middle">h10</text></g>
+              <g class="qchip"><rect x="-44" y="-11" width="88" height="22" rx="5"/><text y="4" text-anchor="middle"></text></g>
+              <g class="legend">
+                <circle class="pk slice" cx="8" cy="296" r="3.4"/><text x="16" y="300">slice</text>
+                <circle class="pk" cx="64" cy="296" r="2.6"/><text x="72" y="300">best effort</text>
+                <circle class="pk flood" cx="160" cy="296" r="2.6"/><text x="168" y="300">UDP flood</text>
+              </g>
+            </svg>
+            <div class="film-meter" aria-hidden="true">
+              <div class="fm-row"><span>Throughput, iperf3</span><b class="fm-v">–</b></div>
+              <div class="fm-track"><span class="fm-fill"></span><span class="fm-target"></span></div>
+              <div class="fm-row fm-sub"><span class="fm-lo"></span><span class="fm-lat"></span><span class="fm-hi"></span></div>
+            </div>
+          </div>
+          <div class="film-log" aria-hidden="true"><ol></ol></div>
+        </div>
+        <figcaption id="sl-film-cap">Three recorded runs from the evaluation, replayed: the requests, tool calls, queue rates, measurements and the refusal are the agent's own logs. Packets are illustrative; the slow path's 7 ms long haul is drawn slower on purpose.</figcaption>
+        <p class="sr-only">Run 1, deploy: "remote surgery from h1 to h2, under 10 ms latency, 10 Mbps" becomes a URLLC slice on the fast path with a 10.46 Mbit/s queue floor; in the test copy, under UDP floods, it measures 94.6 Mbit/s and 2.62 ms p95 latency, so it is deployed on the first attempt. Run 2, repair: "exactly 10 Mbps" on the slow path measures 9.933 Mbit/s on attempt 1; the agent raises the queue from 10.46 to 10.53 Mbit/s, attempt 2 measures 10.034 Mbit/s and the slice is deployed. Run 3, refuse: "under 1 ms latency" is refused because the fastest path's round trip is already 2 ms; nothing is configured.</p>
+      </figure>
 
       <div class="steps">
         <div class="step">
@@ -387,6 +486,33 @@
         </div>
       </div>
 
+      <ol class="story" aria-label="One guest's life on the network, in four screenshots">
+        <li>
+          <figure class="proof">
+            <img src="assets/img/sdn-step-join.webp" width="1000" height="442" loading="lazy" decoding="async" alt="Mininet terminal adding guest laptop1 to switch s7 and requesting an IP address over DHCP, next to the dashboard topology.">
+            <figcaption><span><b>Plugs in.</b> laptop1 joins guest switch s7 and asks DHCP for an address.</span></figcaption>
+          </figure>
+        </li>
+        <li class="warn">
+          <figure class="proof">
+            <img src="assets/img/sdn-step-quarantine.webp" width="1000" height="454" loading="lazy" decoding="async" alt="Terminal showing laptop1 got 192.168.1.183 with status QUARANTINED, needs approval; only the gateway is reachable.">
+            <figcaption><span><b>Quarantined.</b> It gets 192.168.1.183 and can reach the gateway, nothing else, until an admin approves it.</span></figcaption>
+          </figure>
+        </li>
+        <li class="ok">
+          <figure class="proof">
+            <img src="assets/img/sdn-attack.webp" width="1200" height="586" loading="lazy" decoding="async" alt="Controller log approving the host and installing its flows on s7, then an attack alert: DDoS flooding, 1001 packets in 5 seconds, violation 1, warning issued.">
+            <figcaption><span><b>Approved, then hostile.</b> Its flows go onto s7. Then it floods the web server and the controller flags 1,001 packets in 5 s: violation 1.</span></figcaption>
+          </figure>
+        </li>
+        <li class="bad">
+          <figure class="proof">
+            <img src="assets/img/sdn-step-block.webp" width="1000" height="498" loading="lazy" decoding="async" alt="Dashboard with the attacking host shown red in the topology and listed as Blocked with 3 violations, and the recent-attacks panel.">
+            <figcaption><span><b>Blocked.</b> Three violations later the same host is red on the map and dropped on every switch.</span></figcaption>
+          </figure>
+        </li>
+      </ol>
+
       <div class="steps">
         <div class="step">
           <h4>Problem</h4>
@@ -490,12 +616,20 @@
     <article class="card feature" id="anomaly" aria-labelledby="an-title" style="margin-top:1.5rem">
       <p class="meta">10/2026 – present · personal project</p>
       <h3 id="an-title">Network anomaly detection with an LLM diagnostic agent</h3>
+      <div class="feature-grid">
+      <div>
       <p>An AIOps pipeline for a telecom-style network. An <strong>LSTM autoencoder</strong> plus a stale-value rule decide <em>when and where</em> something is wrong. A <strong>tool-calling LLM agent</strong> then investigates each alarm and explains <em>why</em>: root cause, evidence, fix. Every fault is injected with a known cause, so the whole pipeline is scored against ground truth on a test month it never trained on.</p>
       <ul class="tagrow"><li>PyTorch</li><li>scikit-learn</li><li>NVIDIA API tool calling</li><li>InfluxDB</li><li>Grafana</li><li>containerlab</li><li>Docker Compose</li></ul>
       <div class="metrics">
         <div class="metric good"><b>36 / 40</b><span>test-month incidents detected <em>and</em> correctly diagnosed, 0 false alarms</span></div>
         <div class="metric good"><b>10 / 10</b><span>decoy windows (normal data shown as alarms) dismissed instead of inventing a problem</span></div>
         <div class="metric good"><b>15 / 15</b><span>real faults caught on an emulated network (containerlab), F1 0.92 on a run recorded after the method was frozen</span></div>
+      </div>
+      </div>
+      <figure class="proof">
+        <img src="assets/img/anomaly-types.webp" width="1000" height="1166" loading="lazy" decoding="async" alt="Five metric plots, one per injected fault, each with its labelled incident window shaded: a traffic spike on router1, a link failure on router2 with 100% packet loss, a frozen latency sensor on switch1, a slow memory drift on server1, and congestion on router3.">
+        <figcaption><b>The five faults the generator injects</b>, each with its ground-truth window shaded: what the detector has to find and the agent has to explain.</figcaption>
+      </figure>
       </div>
 
       <div class="table-wrap" style="margin:.5rem 0 1rem">
@@ -541,6 +675,7 @@
 
     <div class="cards" style="margin-top:1rem">
       <article class="card play" id="aimldle" aria-labelledby="aimldle-title">
+        <a class="card-thumb" href="https://knissmootez.github.io/AIMLdle/" tabindex="-1" aria-hidden="true"><img src="assets/img/aimldle.webp" width="900" height="472" loading="lazy" decoding="async" alt=""></a>
         <p class="meta">Live · play it daily</p>
         <h3 id="aimldle-title">AIMLdle</h3>
         <p>A daily Loldle-style guessing game for AI and ML concepts. Each guess shows which attributes match, and every round ends with a short explanation. Josh Starmer (StatQuest) commented on the launch post.</p>
@@ -552,6 +687,7 @@
       </article>
 
       <article class="card" id="smartair" aria-labelledby="air-title">
+        <figure class="card-thumb"><img src="assets/img/air-forecast.webp" width="1100" height="786" loading="lazy" decoding="async" alt="Four charts of actual versus predicted values for PM2.5, PM10, TVOC and eCO2. Improvement over the naive baseline: -0.4%, +3.7%, +28.8% and +26.8%."></figure>
         <p class="meta">11/2025 – 12/2025 · ENIT IoT project</p>
         <h3 id="air-title">Smart Air: IoT air-quality node with short-term forecasts</h3>
         <p>An ESP32 with particle and gas sensors uploads over <strong>cellular GPRS</strong>; 8,000+ self-collected readings. After diagnosing why recurrent models underperformed, I restructured to short-horizon, multi-output prediction with an ensemble: <strong>28.8% (TVOC) and 26.8% (eCO2) lower error</strong> (MAE) than the naive baseline, served live through a Flask API.</p>
