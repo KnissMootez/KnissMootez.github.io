@@ -7,8 +7,8 @@
   <meta name="description" content="Mootez Kniss, ICT engineer (ENIT 2026) in Tunis. I build AI agents that understand and operate networks: LLM copilots, intent-based 5G slicing over SDN, network anomaly detection.">
   <meta name="author" content="Mootez Kniss">
   <link rel="canonical" href="https://knissmootez.github.io/">
-  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1013" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141826" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://knissmootez.github.io/">
   <meta property="og:title" content="Mootez Kniss · AI agents that understand and operate networks">
@@ -18,6 +18,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
@@ -26,6 +29,7 @@
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/demos.js" defer></script>
   <script src="assets/js/slice-film.js" defer></script>
+  <script src="assets/js/interact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +70,7 @@
   <div class="wrap hero-grid">
     <div>
       <p class="name">Mootez Kniss</p>
-      <h1 id="hero-title">I build AI agents that <span class="accent">understand and operate networks.</span></h1>
+      <h1 id="hero-title">I build AI agents that <span class="hl">understand</span> and <span class="hl blue">operate networks.</span></h1>
       <p class="sub">
         <span>ENIT ICT engineer 2026</span> · <span>ex-Huawei AI &amp; Data intern</span> · <span>Tunis, Tunisia</span>
       </p>
@@ -109,7 +113,7 @@
             <circle class="led" cx="115" cy="61" r="4"/>
             <text x="95" y="126" text-anchor="middle">SDN firewall</text><text class="tag" x="95" y="139" text-anchor="middle">RYU · OPENFLOW</text>
           </a>
-          <a class="node featured wip" href="#slicing" data-node="slicing" aria-label="Intent-based 5G slicing over SDN: LLM agent, in progress. Go to case study." data-title="Intent-based 5G slicing (in progress)" data-text="An LLM agent turns slice requests into OpenFlow config and measures it in Mininet before deploying. 21/21 test intents with repair.">
+          <a class="node featured" href="#slicing" data-node="slicing" aria-label="Intent-based 5G slicing over SDN: LLM agent. Go to case study." data-title="Intent-based 5G slicing" data-text="An LLM agent turns slice requests into OpenFlow config and measures it in Mininet before deploying. 21/21 test intents with repair.">
             <circle class="halo" cx="330" cy="70" r="40"/><circle class="body" cx="330" cy="70" r="27"/>
             <path class="glyph" d="M316 62h28M316 70h28M316 78h28"/><path class="glyph" d="M321 58v8m10 0v8m8 0v8" />
             <circle class="led" cx="350" cy="51" r="4"/>
@@ -140,13 +144,36 @@
       </figcaption>
     </figure>
   </div>
+  <div class="wrap">
+    <div class="term" id="term">
+      <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">mootez@network:~ · ask the network about me</span></div>
+      <div class="term-body">
+        <div>
+          <div class="term-out" aria-live="polite" aria-label="Console output"></div>
+          <form autocomplete="off">
+            <label for="term-in">~$</label>
+            <input id="term-in" type="text" spellcheck="false" placeholder="type help, or click a command" autocapitalize="off">
+          </form>
+        </div>
+        <div class="term-try" role="group" aria-label="Try a command">
+          <p>try</p>
+          <button type="button" data-cmd="ping networkanalyzer">ping networkanalyzer</button>
+          <button type="button" data-cmd="ping slicing">ping slicing</button>
+          <button type="button" data-cmd="traceroute career">traceroute career</button>
+          <button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="cv">cv</button>
+          <button type="button" data-cmd="sudo hire mootez">sudo hire mootez</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ======================================================= FEATURED WORK -->
 <section id="work" aria-labelledby="work-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>Featured case studies</p>
-    <h2 id="work-title">Three systems, written up the same way</h2>
+    <h2 id="work-title">Three systems, written up the <span class="hl">same way</span></h2>
     <p class="lede" style="margin-bottom:3rem">Problem, what I built, how it fits together, what went wrong, and the result. Every number on this page comes from the linked repository. Each case has a demo you can try here.</p>
 
     <!-- ===================== CASE 1: NetworkAnalyzer -->
@@ -302,7 +329,7 @@
     <article class="case" id="slicing" aria-labelledby="sl-title">
       <div class="case-head">
         <div>
-          <p class="kicker">Case study 02 · Personal project · 10/2026 – present <span class="pill warn">in progress</span></p>
+          <p class="kicker">Case study 02 · Personal project · 10/2026 – 11/2026</p>
           <h3 id="sl-title">Intent-based 5G slicing: an agent that has to measure before it deploys</h3>
           <p class="lede">Plain-language slice requests become Ryu / OpenFlow configuration on an emulated SDN transport network. Nothing reaches the live network until a Mininet test copy shows the targets are met. <em>Scope: transport-side emulation of 5G slicing, not a full 5G core.</em></p>
         </div>
@@ -611,10 +638,10 @@
 <section id="more" aria-labelledby="more-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>More projects</p>
-    <h2 id="more-title">More things I've built</h2>
+    <h2 id="more-title">More things I've <span class="hl blue">built</span></h2>
 
     <article class="card feature" id="anomaly" aria-labelledby="an-title" style="margin-top:1.5rem">
-      <p class="meta">10/2026 – present · personal project</p>
+      <p class="meta">10/2026 – 11/2026 · personal project</p>
       <h3 id="an-title">Network anomaly detection with an LLM diagnostic agent</h3>
       <div class="feature-grid">
       <div>
@@ -696,7 +723,8 @@
         <div class="card-links"><a href="https://github.com/KnissMootez/Smart-Air">Code →</a></div>
       </article>
 
-      <article class="card" aria-labelledby="sdl-title">
+      <article class="card" id="sdl" aria-labelledby="sdl-title">
+        <figure class="card-thumb"><img src="assets/img/smurf-platformer.webp" width="720" height="964" loading="lazy" decoding="async" alt="Two screenshots of the game: a main menu with Play, Options, Quit and Load buttons over a painted forest, and a side-scrolling level where the player character stands on brick platforms, with a row of hearts for health at the top."></figure>
         <p class="meta">C++ · SDL2</p>
         <h3 id="sdl-title">2D game in C++ and SDL2</h3>
         <p>A 2D game with a game loop, sprites, an interactive menu and an object-oriented class design. The most code I've written myself, mostly without AI.</p>
@@ -712,7 +740,7 @@
   <div class="wrap two-col">
     <div>
       <p class="kicker"><span class="led"></span>Experience</p>
-      <h2 id="exp-title">Where I've worked</h2>
+      <h2 id="exp-title">Where I've <span class="hl green">worked</span></h2>
       <ol class="timeline">
         <li>
           <h3>AI &amp; Data Engineering Intern · Huawei</h3>
@@ -733,7 +761,7 @@
     </div>
     <div>
       <p class="kicker"><span class="led"></span>Education</p>
-      <h2>Where I studied</h2>
+      <h2>Where I <span class="hl lilac">studied</span></h2>
       <ol class="timeline">
         <li>
           <h3>ICT Engineering · ENIT</h3>
@@ -754,8 +782,8 @@
 <section id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>Skills</p>
-    <h2 id="skills-title">What I work with</h2>
-    <p class="lede" style="margin-bottom:2rem">Grouped by area. The case studies above show where each one was used.</p>
+    <h2 id="skills-title">What I <span class="hl orange">work with</span></h2>
+    <p class="lede" style="margin-bottom:2rem">Grouped by area, no levels. Click a skill marked ↗ to see which projects use it.</p>
     <div class="skills">
       <div class="skill-group"><h3>AI / LLM</h3><ul class="tags"><li>Agentic RAG</li><li>LLM agents with tool calling</li><li>LangGraph</li><li>Prompt engineering</li><li>AWS Bedrock</li><li>NVIDIA NIM</li><li>BM25 + FAISS</li><li>Knowledge graphs</li><li>Text-to-SQL</li></ul></div>
       <div class="skill-group"><h3>Machine learning</h3><ul class="tags"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li><li>Time series</li><li>Anomaly detection</li></ul></div>
@@ -790,10 +818,10 @@
 <section id="now" aria-labelledby="now-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>Now</p>
-    <h2 id="now-title">What I'm working on</h2>
+    <h2 id="now-title">What I'm <span class="hl coral">working on</span></h2>
     <div class="now">
-      <p class="updated">Updated November 2026</p>
-      <p>Adding <strong>slice isolation</strong> to the 5G slicing agent: drop rules in the controller, reachability checks in the verifier, and a leak test in CI that proves the verifier can say no. Next: re-run the clean-machine evaluation with the two new isolation intents.</p>
+      <p class="updated">Updated December 2026</p>
+      <p>The <strong>5G slicing agent</strong> and the <strong>network anomaly detection</strong> project are finished. Now I'm going deeper on <strong>machine learning fundamentals</strong> (StatQuest, one notebook and a small project per topic) and learning <strong>SAP / ERP</strong> basics.</p>
       <p style="margin:0">I'm looking for a first full-time role as an <strong>AI engineer</strong> or a <strong>network / telecom engineer</strong>. <a href="#contact">Get in touch</a>.</p>
     </div>
   </div>
@@ -804,7 +832,7 @@
   <div class="wrap contact-grid">
     <div>
       <p class="kicker"><span class="led"></span>Contact</p>
-      <h2 id="contact-title">Let's talk</h2>
+      <h2 id="contact-title">Let's <span class="hl">talk</span></h2>
       <p class="lede">Based in Tunis. Email is fastest. My CV comes in two versions: one for AI engineering roles, one for network and telecom roles.</p>
       <div class="btns" style="margin-top:1.2rem">
         <a class="btn primary" href="assets/cv/Mootez_Kniss_CV_AI.pdf" download data-goatcounter-click="cv-ai" data-goatcounter-title="CV download: cv-ai"><svg aria-hidden="true"><use href="#i-download"/></svg>CV · AI engineer (PDF)</a>
