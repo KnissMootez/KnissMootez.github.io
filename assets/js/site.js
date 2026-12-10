@@ -131,7 +131,7 @@
   function spawn() {
     var link = links[Math.floor(Math.random() * links.length)];
     var c = document.createElementNS(NS, "circle");
-    c.setAttribute("r", "3.2");
+    c.setAttribute("r", "3.6");
     c.setAttribute("class", "packet");
     packetLayer.appendChild(c);
     packets.push({ el: c, path: link, len: link.getTotalLength(), t: 0, dir: Math.random() < 0.5 ? 1 : -1, speed: 0.00022 + Math.random() * 0.00018 });
@@ -140,7 +140,7 @@
     if (!running) return;
     var dt = last ? Math.min(ts - last, 50) : 16;
     last = ts;
-    if (packets.length < 7 && Math.random() < 0.035) spawn();
+    if (packets.length < 9 && Math.random() < 0.045) spawn();
     for (var i = packets.length - 1; i >= 0; i--) {
       var p = packets[i];
       p.t += p.speed * dt;

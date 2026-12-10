@@ -7,8 +7,8 @@
   <meta name="description" content="Mootez Kniss, ICT engineer (ENIT 2026) in Tunis. I build AI agents that understand and operate networks: LLM copilots, intent-based 5G slicing over SDN, network anomaly detection.">
   <meta name="author" content="Mootez Kniss">
   <link rel="canonical" href="https://knissmootez.github.io/">
-  <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141826" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://knissmootez.github.io/">
   <meta property="og:title" content="Mootez Kniss · AI agents that understand and operate networks">
@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..600&family=Instrument+Sans:wght@400..600&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
@@ -69,8 +69,8 @@
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <p class="name">Mootez Kniss</p>
-      <h1 id="hero-title">I build AI agents that <span class="hl">understand</span> and <span class="hl blue">operate networks.</span></h1>
+      <p class="name">Mootez Kniss · open to work</p>
+      <h1 id="hero-title">I build AI agents that understand and <span class="accent">operate networks</span></h1>
       <p class="sub">
         <span>ENIT ICT engineer 2026</span> · <span>ex-Huawei AI &amp; Data intern</span> · <span>Tunis, Tunisia</span>
       </p>
@@ -87,7 +87,7 @@
     </div>
 
     <figure class="topo" aria-labelledby="topo-cap-title">
-      <div class="topo-head"><span id="topo-cap-title">Project topology</span><span class="live">links up</span></div>
+      <div class="topo-head"><span id="topo-cap-title">Project topology</span><span class="topo-legend" aria-hidden="true"><i class="k-net"></i>networking <i class="k-agent"></i>AI agent <i class="k-ml"></i>ML / IoT</span><span class="live">links up</span></div>
       <svg id="topo" viewBox="0 0 520 360" role="group" aria-label="My projects drawn as a network. Each node links to its write-up.">
         <g id="topo-links">
           <path class="link" id="l-sdn-slicing"   data-a="sdn"     data-b="slicing" d="M95 80 C 180 50, 250 50, 330 70"/>
@@ -107,35 +107,35 @@
           <g data-for="l-air-anom"><rect class="link-label-bg" x="70" y="246" width="150" height="16" rx="3"/><text class="link-label" x="145" y="258" text-anchor="middle">beat the naive baseline</text></g>
         </g>
         <g id="topo-nodes">
-          <a class="node featured" href="#sdn" data-node="sdn" aria-label="SDN dynamic firewall: zero-trust access control on OpenFlow. Go to case study." data-title="SDN dynamic firewall" data-text="Zero-trust access control on Ryu / OpenFlow: new devices quarantined, attackers blocked on every switch.">
+          <a class="node featured kind-net" href="#sdn" data-node="sdn" aria-label="SDN dynamic firewall: zero-trust access control on OpenFlow. Go to case study." data-title="SDN dynamic firewall" data-text="Zero-trust access control on Ryu / OpenFlow: new devices quarantined, attackers blocked on every switch.">
             <circle class="halo" cx="95" cy="80" r="40"/><circle class="body" cx="95" cy="80" r="27"/>
             <path class="glyph" d="M83 74h20m-4-4 4 4-4 4M107 86H87m4-4-4 4 4 4"/>
             <circle class="led" cx="115" cy="61" r="4"/>
-            <text x="95" y="126" text-anchor="middle">SDN firewall</text><text class="tag" x="95" y="139" text-anchor="middle">RYU · OPENFLOW</text>
+            <text x="95" y="126" text-anchor="middle">SDN firewall</text><text class="tag" x="95" y="139" text-anchor="middle">Ryu · OpenFlow</text>
           </a>
-          <a class="node featured" href="#slicing" data-node="slicing" aria-label="Intent-based 5G slicing over SDN: LLM agent. Go to case study." data-title="Intent-based 5G slicing" data-text="An LLM agent turns slice requests into OpenFlow config and measures it in Mininet before deploying. 21/21 test intents with repair.">
+          <a class="node featured kind-agent" href="#slicing" data-node="slicing" aria-label="Intent-based 5G slicing over SDN: LLM agent. Go to case study." data-title="Intent-based 5G slicing" data-text="An LLM agent turns slice requests into OpenFlow config and measures it in Mininet before deploying. 21/21 test intents with repair.">
             <circle class="halo" cx="330" cy="70" r="40"/><circle class="body" cx="330" cy="70" r="27"/>
             <path class="glyph" d="M316 62h28M316 70h28M316 78h28"/><path class="glyph" d="M321 58v8m10 0v8m8 0v8" />
             <circle class="led" cx="350" cy="51" r="4"/>
-            <text x="330" y="116" text-anchor="middle">5G slicing agent</text><text class="tag" x="330" y="129" text-anchor="middle">LLM · SDN · MININET</text>
+            <text x="330" y="116" text-anchor="middle">5G slicing agent</text><text class="tag" x="330" y="129" text-anchor="middle">LLM · SDN · Mininet</text>
           </a>
-          <a class="node featured" href="#networkanalyzer" data-node="na" aria-label="NetworkAnalyzer: LLM analytics copilot for mobile operators. Go to case study." data-title="NetworkAnalyzer (Huawei internship)" data-text="Agentic text-to-SQL copilot for mobile operators on AWS Bedrock: retrieval, self-correction, grounding.">
+          <a class="node featured kind-agent" href="#networkanalyzer" data-node="na" aria-label="NetworkAnalyzer: LLM analytics copilot for mobile operators. Go to case study." data-title="NetworkAnalyzer (Huawei internship)" data-text="Agentic text-to-SQL copilot for mobile operators on AWS Bedrock: retrieval, self-correction, grounding.">
             <circle class="halo" cx="430" cy="215" r="40"/><circle class="body" cx="430" cy="215" r="27"/>
             <ellipse class="glyph" cx="430" cy="206" rx="11" ry="4"/><path class="glyph" d="M419 206v17c0 2.2 4.9 4 11 4s11-1.8 11-4v-17M419 214.5c0 2.2 4.9 4 11 4s11-1.8 11-4"/>
             <circle class="led" cx="450" cy="196" r="4"/>
-            <text x="430" y="261" text-anchor="middle">NetworkAnalyzer</text><text class="tag" x="430" y="274" text-anchor="middle">TEXT-TO-SQL · RAG</text>
+            <text x="430" y="261" text-anchor="middle">NetworkAnalyzer</text><text class="tag" x="430" y="274" text-anchor="middle">text-to-SQL · RAG</text>
           </a>
-          <a class="node" href="#anomaly" data-node="anomaly" aria-label="Network anomaly detection with an LLM diagnostic agent. Go to project." data-title="Network anomaly detection + LLM diagnosis" data-text="LSTM autoencoder finds the alarm, a tool-calling agent explains it. 36 of 40 incidents detected and correctly diagnosed.">
+          <a class="node kind-agent" href="#anomaly" data-node="anomaly" aria-label="Network anomaly detection with an LLM diagnostic agent. Go to project." data-title="Network anomaly detection + LLM diagnosis" data-text="LSTM autoencoder finds the alarm, a tool-calling agent explains it. 36 of 40 incidents detected and correctly diagnosed.">
             <circle class="halo" cx="235" cy="225" r="38"/><circle class="body" cx="235" cy="225" r="25"/>
             <path class="glyph" d="M220 226h7l3-9 5 18 4-12 3 3h8"/>
             <circle class="led" cx="253" cy="207" r="4"/>
-            <text x="235" y="269" text-anchor="middle">Anomaly detection</text><text class="tag" x="235" y="282" text-anchor="middle">LSTM-AE · AGENT</text>
+            <text x="235" y="269" text-anchor="middle">Anomaly detection</text><text class="tag" x="235" y="282" text-anchor="middle">LSTM-AE · agent</text>
           </a>
-          <a class="node" href="#smartair" data-node="air" aria-label="Smart Air: IoT air quality node with short-term forecasting. Go to project." data-title="Smart Air (IoT + forecasting)" data-text="ESP32 node over GPRS, 8,000+ readings, forecasts that beat a naive baseline on gases, with the caveats written down.">
+          <a class="node kind-ml" href="#smartair" data-node="air" aria-label="Smart Air: IoT air quality node with short-term forecasting. Go to project." data-title="Smart Air (IoT + forecasting)" data-text="ESP32 node over GPRS, 8,000+ readings, forecasts that beat a naive baseline on gases, with the caveats written down.">
             <circle class="halo" cx="85" cy="290" r="36"/><circle class="body" cx="85" cy="290" r="23"/>
             <path class="glyph" d="M73 287c4-5 8 5 12 0s8 5 12 0M73 295c4-5 8 5 12 0s8 5 12 0"/>
             <circle class="led" cx="102" cy="273" r="4"/>
-            <text x="85" y="332" text-anchor="middle">Smart Air</text><text class="tag" x="85" y="345" text-anchor="middle">ESP32 · TIME SERIES</text>
+            <text x="85" y="332" text-anchor="middle">Smart Air</text><text class="tag" x="85" y="345" text-anchor="middle">ESP32 · time series</text>
           </a>
         </g>
       </svg>
@@ -173,7 +173,7 @@
 <section id="work" aria-labelledby="work-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>Featured case studies</p>
-    <h2 id="work-title">Three systems, written up the <span class="hl">same way</span></h2>
+    <h2 id="work-title">Three systems, written up the same way</h2>
     <p class="lede" style="margin-bottom:3rem">Problem, what I built, how it fits together, what went wrong, and the result. Every number on this page comes from the linked repository. Each case has a demo you can try here.</p>
 
     <!-- ===================== CASE 1: NetworkAnalyzer -->
@@ -638,7 +638,7 @@
 <section id="more" aria-labelledby="more-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>More projects</p>
-    <h2 id="more-title">More things I've <span class="hl blue">built</span></h2>
+    <h2 id="more-title">Four smaller projects</h2>
 
     <article class="card feature" id="anomaly" aria-labelledby="an-title" style="margin-top:1.5rem">
       <p class="meta">10/2026 – 11/2026 · personal project</p>
@@ -740,7 +740,7 @@
   <div class="wrap two-col">
     <div>
       <p class="kicker"><span class="led"></span>Experience</p>
-      <h2 id="exp-title">Where I've <span class="hl green">worked</span></h2>
+      <h2 id="exp-title">Three internships</h2>
       <ol class="timeline">
         <li>
           <h3>AI &amp; Data Engineering Intern · Huawei</h3>
@@ -761,7 +761,7 @@
     </div>
     <div>
       <p class="kicker"><span class="led"></span>Education</p>
-      <h2>Where I <span class="hl lilac">studied</span></h2>
+      <h2>ICT engineering at ENIT</h2>
       <ol class="timeline">
         <li>
           <h3>ICT Engineering · ENIT</h3>
@@ -782,8 +782,8 @@
 <section id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>Skills</p>
-    <h2 id="skills-title">What I <span class="hl orange">work with</span></h2>
-    <p class="lede" style="margin-bottom:2rem">Grouped by area, no levels. Click a skill marked ↗ to see which projects use it.</p>
+    <h2 id="skills-title">Skills, grouped by area</h2>
+    <p class="lede" style="margin-bottom:2rem">No levels. Skills marked ↗ open the projects that use them.</p>
     <div class="skills">
       <div class="skill-group"><h3>AI / LLM</h3><ul class="tags"><li>Agentic RAG</li><li>LLM agents with tool calling</li><li>LangGraph</li><li>Prompt engineering</li><li>AWS Bedrock</li><li>NVIDIA NIM</li><li>BM25 + FAISS</li><li>Knowledge graphs</li><li>Text-to-SQL</li></ul></div>
       <div class="skill-group"><h3>Machine learning</h3><ul class="tags"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li><li>Time series</li><li>Anomaly detection</li></ul></div>
@@ -818,10 +818,9 @@
 <section id="now" aria-labelledby="now-title">
   <div class="wrap">
     <p class="kicker"><span class="led"></span>Now</p>
-    <h2 id="now-title">What I'm <span class="hl coral">working on</span></h2>
+    <h2 id="now-title">December 2026</h2>
     <div class="now">
-      <p class="updated">Updated December 2026</p>
-      <p>The <strong>5G slicing agent</strong> and the <strong>network anomaly detection</strong> project are finished. Now I'm going deeper on <strong>machine learning fundamentals</strong> (StatQuest, one notebook and a small project per topic) and learning <strong>SAP / ERP</strong> basics.</p>
+            <p>The <strong>5G slicing agent</strong> and the <strong>network anomaly detection</strong> project are finished. Now I'm going deeper on <strong>machine learning fundamentals</strong> (StatQuest, one notebook and a small project per topic) and learning <strong>SAP / ERP</strong> basics.</p>
       <p style="margin:0">I'm looking for a first full-time role as an <strong>AI engineer</strong> or a <strong>network / telecom engineer</strong>. <a href="#contact">Get in touch</a>.</p>
     </div>
   </div>
@@ -832,8 +831,8 @@
   <div class="wrap contact-grid">
     <div>
       <p class="kicker"><span class="led"></span>Contact</p>
-      <h2 id="contact-title">Let's <span class="hl">talk</span></h2>
-      <p class="lede">Based in Tunis. Email is fastest. My CV comes in two versions: one for AI engineering roles, one for network and telecom roles.</p>
+      <h2 id="contact-title">Email is fastest</h2>
+      <p class="lede">Based in Tunis. My CV comes in two versions: one for AI engineering roles, one for network and telecom roles.</p>
       <div class="btns" style="margin-top:1.2rem">
         <a class="btn primary" href="assets/cv/Mootez_Kniss_CV_AI.pdf" download data-goatcounter-click="cv-ai" data-goatcounter-title="CV download: cv-ai"><svg aria-hidden="true"><use href="#i-download"/></svg>CV · AI engineer (PDF)</a>
         <a class="btn" href="assets/cv/Mootez_Kniss_CV_Network_Telecom.pdf" download data-goatcounter-click="cv-network" data-goatcounter-title="CV download: cv-network"><svg aria-hidden="true"><use href="#i-download"/></svg>CV · Network / telecom (PDF)</a>
@@ -852,7 +851,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p><span class="made-with"><strong>Built with Claude.</strong></span> This site was designed and coded with Claude, Anthropic's AI assistant, working from my notes and repositories. The projects, results and mistakes on it are mine, and every number links back to its source.</p>
-    <p class="mono" style="font-size:.8rem">© 2026 Mootez Kniss · plain HTML, CSS &amp; JS · cookie-free visit counts (GoatCounter)</p>
+    <p class="mono" style="font-size:.8rem">© 2026 Mootez Kniss · plain HTML, CSS &amp; JS</p>
   </div>
 </footer>
 <script data-goatcounter="https://aimldle.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

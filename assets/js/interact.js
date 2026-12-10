@@ -1,12 +1,10 @@
 /* ==========================================================================
-   Small interactions: the hero console, "where I used this skill",
-   pop-in on scroll and counting result tiles.
+   Small interactions: the hero console and "where I used this skill".
    Everything here is optional: without JS the page reads the same.
    Facts come from CLAUDE.md "Content" and the public repos.
    ========================================================================== */
 (function () {
   "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -212,43 +210,4 @@
       });
     });
   });
-
-  /* ------------------------------------------------------------------ */
-  /* Pop-in on scroll + counting result tiles                            */
-  /* ------------------------------------------------------------------ */
-  if (reduce.matches || !("IntersectionObserver" in window)) return;
-
-  var targets = document.querySelectorAll(
-    ".steps .step, .metrics .metric, .story > li, .lead-grid > *, .cards > .card, .card.feature, .timeline > li, .skill-group, .now, .contact-list li, .diagram, .film"
-  );
-  document.documentElement.classList.add("reveal-on");
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      var el = en.target;
-      var sibs = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
-      el.style.transitionDelay = Math.min(sibs, 3) * 40 + "ms";
-      el.classList.add("in");
-      io.unobserve(el);
-      if (el.classList.contains("metric")) countUp(el.querySelector("b"));
-    });
-  }, { rootMargin: "0px 0px 15% 0px", threshold: 0 });
-  targets.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
-
-  function countUp(b) {
-    if (!b) return;
-    var text = b.textContent;
-    var nums = text.match(/\d+(\.\d+)?/g);
-    if (!nums || /[a-z]/i.test(text.replace(/×/g, ""))) return;
-    var start = performance.now(), dur = 900;
-    function step(now) {
-      var k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3), i = 0;
-      b.textContent = text.replace(/\d+(\.\d+)?/g, function (m) {
-        var v = parseFloat(nums[i++]), dec = (m.split(".")[1] || "").length;
-        return (v * e).toFixed(dec);
-      });
-      if (k < 1) requestAnimationFrame(step); else b.textContent = text;
-    }
-    requestAnimationFrame(step);
-  }
 })();
